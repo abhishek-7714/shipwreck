@@ -1,0 +1,19 @@
+[project]
+name = "tradewinds"
+version = "1.0.0"
+description = "Shipwreck - an AI evaluation benchmark: a seeded merchant-captain game for testing decisions under changing information"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.40"]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tradewinds*"]
+
+[tool.setuptools.package-data]
+tradewinds = ["rules.md"]

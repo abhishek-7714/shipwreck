@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.claude/settings.local.json
+.env
+*.env
+# Baseline logs are regenerable (`python -m tradewinds.gates`); keep only model smoke logs and gate summaries.
+runs/*
+!runs/smoke/
+!runs/gates*.json
