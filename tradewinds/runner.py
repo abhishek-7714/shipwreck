@@ -94,6 +94,13 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
     header.update(getattr(agent, "header", lambda: {})())
     header["started_at"] = time.time()  # wall clock is logged only; it never reaches the engine or the observation
     prior, prior_wall = None, 0.0
+    if out_path is not None and resume and pathlib.Path(out_path).exists():  # never overwrite a finished game by accident
+        done_lines = [json.loads(x) for x in pathlib.Path(out_path).read_text().splitlines() if x.strip()]
+        fin = next((x for x in done_lines if x.get("type") == "final"), None)
+        if fin and not fin["info"].get("harness_failure") and done_lines[0].get("agent") == header["agent"]:
+            if live:
+                print(f"{live} already finished (net worth {fin['net_worth']:,.0f}); use --fresh to replay it", flush=True)
+            return {"seed": seed, "agent": agent.name, **fin}
     if out_path is not None and resume:
         prior = _resumable(out_path, header, engine, env)
         if prior == "mismatch":  # logged game no longer replays on this engine: start over

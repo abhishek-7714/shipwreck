@@ -33,7 +33,7 @@ Generated automatically after every run. First-pass seed(s): 3000. One seed is a
 | Model | Control | Self-reflection | Gain | Feedback | Gain | Cost of 3 games |
 |---|---|---|---|---|---|---|
 | muse-wonder-1.0 | 1.06 | 1.04 | -0.01 | 0.99 | -0.07 | $7.82 |
-| claude-opus-5-5 | 0.86 | - | - | 0.92 | +0.07 | $4.86 |
+| claude-opus-5-5 | 0.86 | 1.05 | +0.20 | 0.92 | +0.07 | $7.56 |
 | claude-sonnet-5-5 | 0.84 | 0.88 | +0.04 | 0.80 | -0.04 | $2.95 |
 | muse-spark-1.3 | 0.81 | 0.91 | +0.11 | 0.37 | -0.43 | $3.95 |
 | claude-haiku-5-5 | 0.55 | 0.86 | +0.32 | 0.53 | -0.02 | $0.28 |

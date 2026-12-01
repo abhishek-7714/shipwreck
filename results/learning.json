@@ -60,6 +60,16 @@
     "output_tokens": 53017,
     "cost": 2.4673936000000003
    },
+   "reflection": {
+    "S": 1.0538180993945068,
+    "nw": 28360.3,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 9.958333333333334,
+    "output_tokens": 58634,
+    "cost": 2.7034027999999997
+   },
    "pass1_S": 0.9832963795259593
   },
   "claude-sonnet-5-5": {
