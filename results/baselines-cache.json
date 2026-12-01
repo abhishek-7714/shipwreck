@@ -3,5 +3,10 @@
   "cautious": 25372.82,
   "greedy": 38199.68,
   "random": 31.308
+ },
+ "3001|f002ed3aec00d0c8": {
+  "cautious": 32568.35,
+  "greedy": 26911.95,
+  "random": 0.0
  }
 }

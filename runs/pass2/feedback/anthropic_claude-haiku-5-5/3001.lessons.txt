@@ -1,0 +1,3 @@
+A reviewer analysed your previous game and found these mistakes:
+- 3 of your sales lost money. Remote prices are stale quotes that drift; discount old quotes and check the margin after the price impact of large sales.
+- Your final net worth (34,613) was below a simple scripted greedy trader on the same map (38,200).

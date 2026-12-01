@@ -1,0 +1,23 @@
+Lessons from this game:
+
+What went wrong:
+- Net worth stayed flat for long stretches (day 50 to 75 gained only about 3,000). Idle capital and empty-hold voyages cost the most. Ten voyages sailed empty, which is pure loss.
+- Several sales were large single batches into one port, so the price impact pushed the average down. Some lots sold below cost.
+- Buying a ship upgrade early drained most of the cash and left less working capital for trading in the middle game.
+- Pirate encounters were settled by paying tolls; the outcome was acceptable but the choice was driven by low hull and cash, not by a plan.
+- The scripted greedy baseline finished higher, so my route choices were not systematically better than a simple profit-chasing rule.
+
+What went right:
+- Zero invalid actions and steady decision-making through all 150 days.
+- Large profitable lots (bulk buys of goods that were cheap at their origin and dear elsewhere) produced most of the profit.
+- Selling before the end and avoiding a leftover cargo stockpile.
+
+Rules for next game:
+1. Before each buy, compare the best known sell price across all ports within reach, net of the 10% spread and expected impact. Only commit capital to a route with a clear margin.
+2. Never sail with an empty or partly empty hold when a profitable load is available; fill to capacity on every departure.
+3. Split large orders: keep each batch under about 30 to 40 units per port, and spread sales across neighboring ports.
+4. Refresh stale price knowledge with buy_info when a route depends on it; prices move and old quotes mislead.
+5. Delay the upgrade until cash comfortably exceeds the wage cost of the remaining days and the upgrade's extra capacity is clearly used.
+6. Keep hull above 30 when possible; repair cheaply in port rather than risking a sinking fight.
+7. Prefer fights only when p_win is high and hull is safe; otherwise pay the toll early rather than risk cargo loss.
+8. Track day-by-day net worth; if growth stalls for more than about 10 days, change routes or check for idle cash.

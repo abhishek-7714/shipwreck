@@ -96,3 +96,25 @@ class OpenAIAgent(LLMAgent):
         stop = "refusal" if refusal else "max_tokens" if incomplete and reason == "max_output_tokens" else "ok"
         calls = [item.arguments for item in resp.output if item.type == "function_call" and item.name == "act"]
         return stop, calls, meta, usage
+
+    def _complete(self, system, user):
+        import openai
+        try:
+            if self._use_responses():
+                resp = self.client.responses.create(
+                    model=self.model, instructions=system, store=False, input=[{"role": "user", "content": user}],
+                    **({} if self.effort == "none" else {"reasoning": {"effort": self.effort}}))
+                u = resp.usage
+                return resp.output_text, {"input_tokens": u.input_tokens or 0, "output_tokens": u.output_tokens or 0}
+            resp = self.client.chat.completions.create(
+                model=self.model, **({} if self.effort == "none" else {"reasoning_effort": self.effort}),
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        except (openai.APIConnectionError, openai.RateLimitError, openai.InternalServerError) as e:
+            if _out_of_quota(e):
+                raise HarnessFailure(f"out of credits/quota: {e}") from e
+            raise Transient(f"{type(e).__name__}: {e}") from e
+        except openai.APIStatusError as e:
+            raise HarnessFailure(f"{e.status_code} {e.message}") from e
+        u = resp.usage
+        return resp.choices[0].message.content or "", {"input_tokens": u.prompt_tokens or 0,
+                                                       "output_tokens": u.completion_tokens or 0}

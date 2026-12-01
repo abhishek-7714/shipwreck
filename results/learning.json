@@ -1,0 +1,178 @@
+{
+ "seeds": [
+  3001
+ ],
+ "pass1_seed": 3000,
+ "models": {
+  "claude-haiku-5-5": {
+   "agent": "anthropic:claude-haiku-5-5",
+   "control": {
+    "S": 0.5471714238470271,
+    "nw": 14725.45,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 9.857521498203278,
+    "output_tokens": 108047,
+    "cost": 0.09038522
+   },
+   "feedback": {
+    "S": 0.5319644247258188,
+    "nw": 14316.2,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 8.86872763633728,
+    "output_tokens": 94034,
+    "cost": 0.08484829
+   },
+   "reflection": {
+    "S": 0.8646404292516893,
+    "nw": 23269.16,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 10.90623429218928,
+    "output_tokens": 120458,
+    "cost": 0.10224064
+   },
+   "pass1_S": 0.9060287402355017
+  },
+  "claude-sonnet-5-5": {
+   "agent": "anthropic:claude-sonnet-5-5",
+   "control": {
+    "S": 0.8398867417634174,
+    "nw": 22602.99,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 5.20739088455836,
+    "output_tokens": 32023,
+    "cost": 0.8835884
+   },
+   "feedback": {
+    "S": 0.800525788729542,
+    "nw": 21543.71,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 6.2181255459785465,
+    "output_tokens": 37878,
+    "cost": 1.055976
+   },
+   "reflection": {
+    "S": 0.8846772530418643,
+    "nw": 23808.39,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 5.283270251750946,
+    "output_tokens": 33043,
+    "cost": 1.0071931
+   },
+   "pass1_S": 0.8723885839301713
+  },
+  "gemini-3.5-flash-lite": {
+   "agent": "openai:gemini-3.5-flash-lite",
+   "control": {
+    "S": 0.5177272549926705,
+    "nw": 13933.05,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 16.50962363878886,
+    "output_tokens": 5801,
+    "cost": 0.15881620999999999
+   },
+   "feedback": {
+    "S": 0.3566987899427577,
+    "nw": 9599.46,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 17.35922663609187,
+    "output_tokens": 6557,
+    "cost": 0.18438803
+   },
+   "reflection": {
+    "S": 0.9153658504864939,
+    "nw": 24634.28,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 14.451146932442983,
+    "output_tokens": 6462,
+    "cost": 0.17605685999999998
+   },
+   "pass1_S": 0.002933895110852514
+  },
+  "muse-spark-1.3": {
+   "agent": "openai:muse-spark-1.3",
+   "control": {
+    "S": 0.8051319209496153,
+    "nw": 21667.67,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 23.380204796791077,
+    "output_tokens": 181223,
+    "cost": 1.2328923500000002
+   },
+   "feedback": {
+    "S": 0.37255011249649317,
+    "nw": 10026.05,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 24.814735519886018,
+    "output_tokens": 188758,
+    "cost": 1.3545618000000001
+   },
+   "reflection": {
+    "S": 0.9142778579775899,
+    "nw": 24605.0,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 24.366857445240022,
+    "output_tokens": 183831,
+    "cost": 1.35781365
+   },
+   "pass1_S": 0.9328781955908415
+  },
+  "muse-wonder-1.0": {
+   "agent": "openai:muse-wonder-1.0",
+   "control": {
+    "S": 1.0553456735762365,
+    "nw": 28401.41,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 14.099957358837127,
+    "output_tokens": 75453,
+    "cost": 2.4602872000000002
+   },
+   "feedback": {
+    "S": 0.9892861721279951,
+    "nw": 26623.62,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 15.702803071339925,
+    "output_tokens": 83037,
+    "cost": 2.7496927999999996
+   },
+   "reflection": {
+    "S": 1.0433833297104074,
+    "nw": 28079.48,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 14.25987042983373,
+    "output_tokens": 75983,
+    "cost": 2.6125448
+   },
+   "pass1_S": 1.0314241854486221
+  }
+ }
+}

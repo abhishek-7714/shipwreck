@@ -1,0 +1,7 @@
+Lessons for next game:
+
+What worked: Fill the hold almost every voyage and minimize empty sailing and idle waiting. Prioritize goods with the largest gap between buy price at a producing port and expected sell price at a demanding port, after spread, price impact, wages and travel time. High-value, high-margin goods drove most profit; small-margin trades barely matter. Upgrading early, once affordable with a solid cash buffer left, paid because the larger hold multiplied every later margin. Paying pirate tolls when win odds were around coin-flip or worse protected cargo and hull.
+
+What went wrong: A few purchases sold at a small loss after prices moved while travelling, showing stale quotes and thin margins are unreliable. Growth slowed when margins were chased less selectively. Trading very late risked leftover cargo valued below market.
+
+Rules: 1) Never sail empty unless repositioning profit clearly exceeds cost. 2) Require a large expected margin; discount stale high prices and verify big trades when information is cheap relative to profit. 3) Keep a buffer for several weeks of wages, tolls and repairs. 4) Split large sales if impact erodes price, otherwise sell decisively. 5) Pay the toll when p_win is low; fight only when odds are high and hull is strong. Never risk sinking: repair before hull nears danger thresholds and avoid storms then. 6) Near the end, stop buying unless a sale before the deadline is certain; convert all cargo to gold.

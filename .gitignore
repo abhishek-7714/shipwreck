@@ -8,3 +8,4 @@ __pycache__/
 runs/*
 !runs/smoke/
 !runs/gates*.json
+!runs/pass2/

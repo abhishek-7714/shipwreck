@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import time
@@ -17,6 +18,9 @@ from .base import Agent
 
 RULES_PATH = pathlib.Path(__file__).resolve().parent.parent / "rules.md"
 FALLBACK_ACTION = {"action": "wait", "days": 1}
+LESSONS_HEADER = ("\n\n## Lessons from your previous game\n"
+                  "You played one earlier game of Shipwreck on a DIFFERENT map (different ports, prices and events). "
+                  "These notes are about that game. Use what generalizes; nothing map-specific carries over.\n\n")
 
 
 def _obj(props: dict) -> dict:
@@ -97,13 +101,40 @@ class LLMAgent(Agent):
         self.name = f"{self.provider}:{model}" + (":dry" if dry_run else "")
         self.rules = RULES_PATH.read_text() if RULES_PATH.exists() else "Rules missing (tradewinds/rules.md)."
         self.client = client or self._client(dry_run)
-        self.consecutive_failures, self.last_meta = 0, None
+        self.consecutive_failures, self.last_meta, self.lessons = 0, None, None
         self._usage = dict.fromkeys(("calls", "input_tokens", "output_tokens", "cache_read_input_tokens",
                                      "cache_creation_input_tokens", "parse_failures", "failed_decisions",
                                      "refusals", "transport_retries"), 0)
 
     def header(self) -> dict:
-        return {"provider": self.provider, "model": self.model, "effort": self.effort, "dry_run": self.dry_run}
+        h = {"provider": self.provider, "model": self.model, "effort": self.effort, "dry_run": self.dry_run}
+        return {**h, "lessons": self.lessons} if self.lessons else h
+
+    def add_lessons(self, text: str, variant: str, source: str) -> None:
+        """Second-pass benchmark: append lessons from a previous game to the rules (system) prompt."""
+        self.rules += LESSONS_HEADER + text.strip() + "\n"
+        self.lessons = {"variant": variant, "source": source, "chars": len(text),
+                        "sha256": hashlib.sha256(text.encode()).hexdigest()[:16]}
+
+    def complete(self, system: str, user: str) -> str:
+        """One plain-text call (no tools), same model and effort; used for the self-reflection debrief."""
+        if self.dry_run:
+            return "Dry-run lessons: keep trading until the final days; load cargo on every leg."
+        for attempt in range(self.TRANSPORT_ATTEMPTS):
+            try:
+                self._usage["calls"] += 1
+                text, usage = self._complete(system, user)
+                break
+            except Transient as e:
+                self._usage["transport_retries"] += 1
+                if attempt == self.TRANSPORT_ATTEMPTS - 1:
+                    raise HarnessFailure(f"transport errors persisted: {e}") from e
+                self._sleep(min(60.0, 2.0 ** attempt))
+        for k, v in usage.items():
+            self._usage[k] += int(v or 0)
+        if not text or not text.strip():
+            raise HarnessFailure("empty reply to the debrief prompt")
+        return text.strip()
 
     def usage(self) -> dict:
         return dict(self._usage)

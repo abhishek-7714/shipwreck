@@ -1,0 +1,2 @@
+A reviewer analysed your previous game and found these mistakes:
+- 2 of your sales lost money. Remote prices are stale quotes that drift; discount old quotes and check the margin after the price impact of large sales.

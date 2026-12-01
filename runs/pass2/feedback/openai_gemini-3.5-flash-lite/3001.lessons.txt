@@ -1,0 +1,6 @@
+A reviewer analysed your previous game and found these mistakes:
+- You went bankrupt on day 27.5 of 150: gold reached 0 with no cargo, which ends the game. Daily wages are charged every day, sailing or not, so idle days and empty voyages drain cash.
+- You bought the ship upgrade while it left you only 151 gold, less than 10 days of the higher wage, so you could not afford a full cargo afterwards. Upgrade only when you can still fill the bigger hold.
+- 9 of your 11 voyages sailed with an empty hold. Buy cargo for the next destination before leaving a port, including on return legs.
+- Your loaded voyages used only 22% of the hold on average. A voyage costs the same wages whatever you carry; fill the hold when the margin is positive.
+- Your final net worth (143) was below a simple scripted greedy trader on the same map (38,200).

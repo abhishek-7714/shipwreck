@@ -52,3 +52,19 @@ class AnthropicAgent(LLMAgent):
                                     "explanation": getattr(sd, "explanation", None)}
         calls = [b.input for b in resp.content if b.type == "tool_use" and b.name == "act"]
         return STOPS.get(resp.stop_reason, "ok"), calls, meta, usage
+
+    def _complete(self, system, user):
+        import anthropic
+        try:
+            resp = self.client.messages.create(model=self.model, max_tokens=MAX_TOKENS, system=system,
+                                               thinking={"type": "adaptive"}, output_config={"effort": self.effort},
+                                               messages=[{"role": "user", "content": user}])
+        except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError) as e:
+            raise Transient(f"{type(e).__name__}: {e}") from e
+        except anthropic.APIStatusError as e:
+            raise HarnessFailure(f"{e.status_code} {e.message}") from e
+        if resp.stop_reason == "refusal":
+            raise HarnessFailure("debrief reply was a refusal")
+        usage = {k: getattr(resp.usage, k, 0) for k in
+                 ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")}
+        return "".join(b.text for b in resp.content if b.type == "text"), usage

@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import importlib
 import json
+import time
 import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -53,7 +54,7 @@ def agent_dir(spec: str, run_idx: int) -> str:
     return f"{base}-r{run_idx}" if spec == "random" else base
 
 
-def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_ENGINE) -> dict:
+def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_ENGINE, live: str | None = None) -> dict:
     """Play one episode, optionally writing the JSONL log. Returns the final record."""
     engine = importlib.import_module(engine_module)
     env = engine.Env(seed)
@@ -61,11 +62,13 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
     header = {"type": "header", "seed": seed, "engine_version": engine.ENGINE_VERSION, "agent": agent.name,
               "config_hash": getattr(getattr(env, "config", None), "hash", lambda: "default")()}
     header.update(getattr(agent, "header", lambda: {})())
-    lines, failure, i = [header], None, 0
+    header["started_at"] = time.time()  # wall clock is logged only; it never reaches the engine or the observation
+    lines, failure, i, t_game = [header], None, 0, time.monotonic()
     while not env.done():
         if i >= MAX_STEPS:
             failure = f"engine did not terminate after {MAX_STEPS} steps"
             break
+        t0 = time.monotonic()
         try:
             action = agent.act(obs)
         except HarnessFailure as e:
@@ -74,15 +77,21 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
         obs = env.step(action)
         step = {"type": "step", "i": i, "obs_hash": obs_hash(obs), "action": action,
                 "result_ok": bool((obs.get("last_action_result") or {}).get("ok", True)),
-                "nw": env.net_worth()}  # extra field (not in the contract): for the max-drawdown metric
+                "nw": env.net_worth(),  # extra field (not in the contract): for the max-drawdown metric
+                "secs": round(time.monotonic() - t0, 2)}  # agent decision time
         meta = getattr(agent, "last_meta", None)
         if meta:
             step["meta"] = meta
         lines.append(step)
+        if live:  # one line per decision, for watching a run in a terminal
+            brief = {k: v for k, v in action.items() if k != "notes"}
+            print(f"{live} day {obs['day']:5.1f}  gold {obs['gold']:>7.0f}  NW {step['nw']:>7.0f}  "
+                  f"{json.dumps(brief)[:70]}" + ("" if step["result_ok"] else "  [INVALID]"), flush=True)
         i += 1
     info = dict(env.info())
     info["harness_failure"] = failure
-    final = {"type": "final", "net_worth": env.net_worth(), "info": info, "usage": agent.usage()}
+    final = {"type": "final", "net_worth": env.net_worth(), "info": info, "usage": agent.usage(),
+             "wall_secs": round(time.monotonic() - t_game, 1)}
     lines.append(final)
     if out_path is not None:
         p = pathlib.Path(out_path)

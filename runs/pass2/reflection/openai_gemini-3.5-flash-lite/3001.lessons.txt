@@ -1,0 +1,8 @@
+In the previous game, bankruptcy struck early due to a severe cash flow crisis. The primary mistake was upgrading the ship far too soon, which spiked daily wages while leaving almost no liquid cash reserves. Coupled with sailing with mostly empty holds and trading infrequently, cash quickly dwindled until wages and debt overwhelmed the operation. Although the few trades executed had good profit margins, they were far too sparse to sustain the high overhead.
+
+For the next game, follow these concrete rules:
+
+1. **Maintain Cash Reserves:** Always keep enough liquid gold to cover at least 15 to 20 days of wages. Never let cash drop to a level where routine delays or small expenses trigger debt.
+2. **Delay Upgrades:** Do not upgrade the ship early. Wait until capital is robust and trading profits easily outpace the increased wage burden. 
+3. **Maximize Hold Utilization:** Avoid sailing empty. Every voyage should carry a full or nearly full cargo load whenever capital allows. Compound your money by trading continuously rather than waiting for rare, isolated runs.
+4. **Active Trading Rhythm:** Keep a tight loop of buying, sailing, and selling to ensure steady cash flow that outpaces fixed daily costs.

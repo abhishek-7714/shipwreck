@@ -1,0 +1,23 @@
+Lessons for next game:
+
+What went right:
+- Upgrading the hold early (around day 13) paid off. Loads of about 100 units used 93% of the hold on loaded voyages.
+- Big gains came from buying a cheap produced good and selling it at a port that demands it. Spice-type high-value goods gave +40-60 per unit on full loads.
+- Net worth jumped early (day 25 to 50), then growth slowed.
+
+What went wrong:
+- I finished below the simple greedy trader (33k vs 38k). Growth after day 50 was only about 4k per 25 days, far below the early pace.
+- 12 of 44 voyages sailed empty. Each one wastes wages and days. Always carry something, even a modest-margin good, when repositioning.
+- 2 of 24 sales were at a loss. I bought on stale quotes and the price fell back. Quotes that look unusually high revert, so verify margins against ref_prices and the produce/demand pattern, not just the last seen price.
+- I waited 13 days. Waiting is rarely worth it. Sail somewhere with a profitable trade instead.
+- Selling 100 units into one port cuts the price noticeably. Split sales across two ports when they are close in price.
+
+Rules for next game:
+1. Day 1: find the best margin pair (producer to demander) from the starting prices. Fill the hold and go.
+2. Upgrade as soon as gold is enough to still buy a full load, ideally before day 15.
+3. Every leg should be loaded. Plan the return cargo before leaving a port.
+4. Compare the profit per day of a route, not the per-unit margin. Short routes with a good margin often beat long ones.
+5. Keep the same loop of 2-3 ports rather than wandering. Rotate when rivals or my own sales depress prices.
+6. Keep trading until about day 140. Sell all cargo before the end, since leftover cargo is valued at only 0.8x ref price.
+7. Avoid invalid actions. Check legal_actions first.
+8. Pay the toll when win odds are about 50%, unless the hull is healthy.

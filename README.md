@@ -1,194 +1,256 @@
-# Shipwreck - an AI evaluation benchmark
+<p align="center">
+  <img src="assets/banner.svg" alt="Shipwreck - an AI evaluation benchmark" width="100%">
+</p>
 
-**Shipwreck** tests how well an AI model makes decisions when information keeps changing. It is a seeded,
-turn-based merchant-captain game inspired by the *Pirates!* genre. Every model plays the same procedurally generated world,
-and its score is how much wealth it builds in 150 in-game days without going broke or sinking.
+<p align="center">
+  <b>Can an AI run a merchant ship for 150 days on stale prices, through storms and pirates, without going broke?</b>
+</p>
 
-The game engine is a small, dependency-free Python package called `tradewinds`. Model adapters cover Anthropic and any
-OpenAI-compatible API (OpenAI, Gemini, Meta, OpenRouter, Ollama).
+<p align="center">
+  <img alt="models tested" src="https://img.shields.io/badge/models_tested-7-1f6feb?style=for-the-badge">
+  <img alt="providers" src="https://img.shields.io/badge/OpenAI_·_Anthropic_·_Google_·_Meta-555?style=for-the-badge">
+  <img alt="deterministic" src="https://img.shields.io/badge/seeded_&_replayable-100%25-2ea043?style=for-the-badge">
+  <img alt="python" src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge&logo=python&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#-leaderboard">Leaderboard</a> ·
+  <a href="#-second-pass-can-it-learn-from-its-mistakes">Learning test</a> ·
+  <a href="#-the-game-in-60-seconds">The game</a> ·
+  <a href="#-run-it-yourself">Run it</a> ·
+  <a href="results/metrics.md">All metrics</a>
+</p>
 
 ---
 
-## Why this benchmark
+Most AI benchmarks ask a question and check the answer. **Shipwreck** drops a model into a living world and makes it
+captain a trading ship. Prices go stale while it sails, storms roll in, rival merchants flood markets, pirates show up
+with odds on the table, and wages drain the purse every single day. Every model plays the **exact same seeded world**,
+and the game replays move for move from its log, so the comparison is fair.
 
-Most model evaluations are static question answering. Shipwreck is built to test things a single prompt can't:
+## 🏆 Leaderboard
 
-- **Decisions from stale information.** Remote prices are only known as old quotes with an `age_days` field. Every voyage
-  is a bet on future prices made from old data.
-- **A world that moves while you act.** Voyages take 2-6 days. Weather, prices, rival traders, pirate patrols and events
-  change during the trip, and mid-voyage *interrupts* force re-planning.
-- **Risk pricing with known odds.** Pirate encounters show `p_win`, `p_flee` and the toll. The model chooses fight, flee or
-  pay, and a single roll resolves it.
-- **Long-horizon trade-offs.** Wages drain cash every day, and a one-time ship upgrade has to pay for itself.
-- **Fair comparison.** Every random element is seeded and independent of the player's actions (common random numbers),
-  so on a given seed every model faces the same storms, events and market. Runs replay exactly from their log.
+<!-- leaderboard:start -->
+<p align="center"><img src="results/podium.svg" alt="Podium" width="760"></p>
 
-## How the game works
+### 📜 Captain's Log
 
-| Element | v1 |
+- 🏆 **Top captain:** gpt-6.2-sol finished with a score of 1.25 (47,899 gold).
+- 💸 **Best value:** claude-haiku-5-5 scored 0.91 for $0.10 a game (8.9 points per dollar).
+- 🧠 **Leanest thinker:** gpt-6.2-sol used 118 output tokens per decision. **Heaviest:** gpt-5.4-mini used 2,218.
+- ⏱️ **Fastest full game:** claude-sonnet-5-5 (6.4 min). **Slowest:** gpt-5.4-mini (36.6 min).
+- 💀 **Went under:** gemini-3.5-flash-lite went bankrupt on day 27.5 after it bought the ship upgrade on day 6 with almost all its gold and sailed 9 of 11 voyages with an empty hold.
+- 😴 **Dropped anchor early:** claude-sonnet-5-5 stopped trading 13 days before the end and paid wages while idle.
+- 🏴‍☠️ **Pirates:** 25 encounters across all captains; nobody chose to fight. Every captain paid the toll.
+- 🎓 **Best learner:** gemini-3.5-flash-lite improved by +0.40 on a new map after writing its own lessons.
+
+### 🏆 Full leaderboard
+
+| | Captain | Score | Net worth | ⏱️ Time | 💵 Cost | Score per $ | 🧠 Output tokens | Outcome |
+|:-:|---|:-:|--:|--:|--:|:-:|--:|---|
+| 🥇 | **gpt-6.2-sol** | **1.25** | 47,899 | 7.8 min | $1.37 | 0.9 | 16,013 | ⚓ survived |
+| 🥈 | **muse-wonder-1.0** | **1.03** | 39,399 | 14.4 min | $2.49 | 0.4 | 74,730 | ⚓ survived |
+| 🤖 | *greedy (scripted)* | 1.00 | 38,200 | instant | $0 | - | - | reference |
+| 🥉 | **muse-spark-1.3** | **0.93** | 35,638 | 26.3 min | $1.49 | 0.6 | 205,565 | ⚓ survived |
+| 4 | **claude-haiku-5-5** | **0.91** | 34,613 | 11.7 min | $0.10 | 8.9 | 119,465 | ⚓ survived |
+| 5 | **claude-sonnet-5-5** | **0.87** | 33,329 | 6.4 min | $0.99 | 0.9 | 34,204 | ⚓ survived |
+| 🤖 | *careful (scripted)* | 0.66 | 25,373 | instant | $0 | - | - | reference |
+| 6 | **gpt-5.4-mini** | **0.60** | 23,020 | 36.6 min | $1.48 | 0.4 | 279,428 | ⚓ survived |
+| 7 | **gemini-3.5-flash-lite** | **0.00** | 143 | 1.6 min | $0.03 | 0.1 | 1,143 | 💀 bankrupt day 27.5 |
+| 🎲 | *random (mean of 10)* | 0.00 | 31 | instant | $0 | - | - | reference |
+
+<sub>Seed 3000, `medium` effort for every model. Score 0 = random agent, 1 = a simple greedy script. Cost is estimated at list prices as of 2026-12-01. Every metric is defined in [results/metrics.md](results/metrics.md).</sub>
+
+### 📈 The Race
+
+<p align="center"><img src="results/race.svg" alt="Net worth over time" width="760"></p>
+
+### ⚖️ Is it worth the wait, and the money?
+
+<table><tr><td><img src="results/score-vs-time.svg" alt="Score vs time"></td><td><img src="results/score-vs-cost.svg" alt="Score vs cost"></td></tr></table>
+
+<!-- leaderboard:end -->
+
+> [!NOTE]
+> These are smoke-test results on **one map**. Seed-to-seed variance is high: a reliable ranking needs about 80 seeds,
+> and even then only score gaps of about 0.25 or more are meaningful. Read the order as a first look, not a verdict.
+
+## 🔁 Second pass: can it learn from its mistakes?
+
+Every captain gets a debrief of its first game, then sails a **brand-new map** (the same one for every model) three times:
+
+| | Variant | What the model gets |
+|:-:|---|---|
+| ⚪ | **Control** | Nothing. Its baseline on the new map. |
+| 🔵 | **Self-reflection** | A factual summary of its first game (net worth over time, idle days, empty voyages, losing sales, pirate choices), from which it writes its own lessons. |
+| 🟠 | **Feedback** | A fixed critic (the same for every model) lists its mistakes. |
+
+**Learning gain** = variant score minus control score. The lessons each model wrote or received are saved in
+[`runs/pass2/`](runs/pass2).
+
+<!-- learning:start -->
+Pass 1 = each model's game on seed 3000. Pass 2 = seed 3001, a new map, played three ways. Gain = variant minus control. Regenerated automatically after every second-pass run.
+
+![Shipwreck second pass](results/learning.svg)
+
+| Model | Pass 1 S | Control | Self-reflection | Gain | Feedback | Gain | Time per game (C / R / F) |
+|---|---|---|---|---|---|---|---|
+| **muse-wonder-1.0** | 1.03 | 1.06 | 1.04 | -0.01 | 0.99 | -0.07 | 14 / 14 / 16 min |
+| **claude-sonnet-5-5** | 0.87 | 0.84 | 0.88 | +0.04 | 0.80 | -0.04 | 5 / 5 / 6 min |
+| **muse-spark-1.3** | 0.93 | 0.81 | 0.91 | +0.11 | 0.37 | -0.43 | 23 / 24 / 25 min |
+| **claude-haiku-5-5** | 0.91 | 0.55 | 0.86 | +0.32 | 0.53 | -0.02 | 10 / 11 / 9 min |
+| **gemini-3.5-flash-lite** | 0.00 | 0.52 | 0.92 | +0.40 | 0.36 | -0.16 | 17 / 14 / 17 min |
+<!-- learning:end -->
+
+## 🎮 The game in 60 seconds
+
+```mermaid
+flowchart LR
+    A["🧭 Observe<br/>gold, cargo, hull,<br/>stale price quotes,<br/>forecast, news"] --> B["🤔 Think<br/>(the model)"]
+    B --> C["⚡ Act<br/>trade · sail · divert<br/>repair · upgrade · wait<br/>fight / flee / pay"]
+    C --> D["🌊 World moves<br/>2-6 days at sea:<br/>prices drift, storms,<br/>rivals, pirates"]
+    D -->|"interrupt or arrival"| A
+```
+
+| | |
 |---|---|
-| World | 10 procedurally generated ports on a graph, 3 sea zones, 5 goods |
-| Horizon | 150 days, about 100-140 decisions per game |
-| Random movers | Per-zone wind/storm chain with a noisy 2-day forecast; mean-reverting prices with seasonal drift; 2 rival merchants whose sales cause gluts; 3 pirate patrols; 4 event types (port closure, demand boom, supply glut, pirate surge) |
-| Player | One ship, hull 0-100, cargo hold, daily wages, one hold upgrade |
-| Actions (8) | `trade`, `sail`, `divert`, `continue`, `buy_info`, `repair`, `upgrade`, `wait`, `respond(fight/flee/pay)`, plus an optional `notes` memo |
-| End | Day 150, sinking (hull 0), or bankruptcy (no gold, no cargo) |
+| 🗺️ **World** | 10 procedurally generated ports, 3 sea zones, 5 goods, a fresh map for every seed |
+| 📅 **Horizon** | 150 days, about 100-140 decisions per game |
+| 📉 **Stale information** | Remote prices are old quotes with an age. Every voyage is a bet on future prices. |
+| ⛈️ **Moving world** | Per-zone storms with noisy forecasts, mean-reverting prices, rival gluts, 4 event types |
+| 🏴‍☠️ **Risk with known odds** | Pirates show `p_win`, `p_flee` and the toll; the model picks fight, flee or pay |
+| 💸 **Pressure** | Daily wages, a one-time ship upgrade, and bankruptcy or sinking ends the game early |
+| 🧠 **Memory** | No chat history. The model's only memory is a 400-token notes field it rewrites each turn. |
 
-**Clock.** Time is simulated and turn-based. The world is frozen while the model thinks, so API latency never affects the
-score. The model is called only at decision points: arriving in port, a mid-voyage interrupt, or a pirate encounter.
+**How it's scored:** 0 = a random agent, 1 = a simple greedy trading script. Above 1 means the model out-traded the script.
 
-**Observation.** Each call sends a fixed rules prompt (~2k tokens, cacheable) and a bounded JSON observation (≤1.5k tokens).
-The observation includes the current day, gold, ship, cargo, stale price quotes with ages, weather forecasts, threats,
-news, the interrupt reason, `legal_actions`, and the model's own notes (≤400 tokens). There is no conversation history: the
-notes field is the model's only memory.
+<details>
+<summary><b>📏 Scoring, fairness and the acceptance gates</b></summary>
 
-**Action.** The model calls one strict tool, `act`. An invalid action costs one in-game day and the error is returned in
-the next observation. An unusable reply gets one retry, then a forced `wait`. Five consecutive failures end the run as a
-`harness_failure`, which is reported separately and never counted as a game loss.
-
-## Scoring
+<br>
 
 ```
 net worth = gold + cargo × 0.8 × reference price + 0.5 × upgrade cost (if upgraded)      # sinking: gold only
 score S   = (NW_model − NW_random) / mean over seeds of (NW_greedy − NW_random)
 ```
 
-- **0** = a random agent and **1** = a fixed, never-tuned greedy trader. Above 1 means the model beats greedy.
-- Results are aggregated as the interquartile mean over seeds, with a paired bootstrap confidence interval. `score --compare`
-  only claims "A > B" when it holds in ≥95% of seed resamples.
-- Reported separately, never blended in: survival, max drawdown, invalid-action rate, parse failures and tokens per decision.
+- **Fair:** every random element is seeded and independent of the player's actions (common random numbers), so every
+  model meets the same storms, events and market on the same days.
+- **Replayable:** any game replays move for move from its log (`python -m tradewinds.runner --replay <log>`).
+- **No latency penalty in the score:** the world is frozen while the model thinks; time and cost are reported separately.
+- **Failures are separated:** invalid actions cost a day; broken API replies are retried, and repeated failures end the
+  run as a `harness_failure`, which is never counted as a game loss.
 
-**Acceptance gates.** Five checks run on scripted baselines before any model run, to show the game measures skill:
+Five gates ran on scripted baselines before any model run, to show the game measures skill. All passed on 80 fresh seeds:
 
-| Gate | What it checks |
+| Gate | Checks |
 |---|---|
-| G1 | A careful heuristic (age-discounted prices, storm avoidance, tolls) beats greedy, so information and risk handling pay |
-| G2 | In ≥15% of decisions, the best action changes once you see the true current state, so information matters |
-| G3 | Drops degenerate worlds where nobody can profit |
+| G1 | A careful heuristic beats greedy, so reading information and managing risk pays |
+| G2 | In ≥15% of decisions, the best move changes once you see the true current state |
+| G3 | Degenerate worlds (where nobody can profit) are screened out |
 | G4 | No single trade route dominates |
-| G5 | Idling loses money; sink rates are sensible (greedy 5-25%, careful <3%) |
+| G5 | Idling loses money; sink rates are sensible |
 
-The v1 settings passed all five gates on 80 fresh seeds that were not used for tuning (see `build/verify-log.md`).
+Full design debate: [`discussion/`](discussion) · spec: [`discussion/decision.md`](discussion/decision.md) ·
+verification log: [`build/verify-log.md`](build/verify-log.md).
 
-## Results
+</details>
 
-<!-- leaderboard:start -->
-Scores on seed 3000. Regenerated automatically after every run.
+## 🚀 Run it yourself
 
-![Shipwreck leaderboard](results/leaderboard.svg)
+<details>
+<summary><b>Quick start</b> (Python ≥3.10 and <a href="https://github.com/astral-sh/uv">uv</a>)</summary>
 
-| Rank | Player | Score S | Mean net worth | Seeds | Notes |
-|---|---|---|---|---|---|
-| 1 | **gpt-6.2-sol** | 1.25 | 47,899 | 1 | effort medium |
-| 2 | **muse-wonder-1.0** | 1.03 | 39,399 | 1 | effort medium |
-| - | *greedy (scripted)* | 1.00 | 38,200 | 1 | reference |
-| 3 | **muse-spark-1.3** | 0.93 | 35,638 | 1 | effort medium |
-| 4 | **claude-haiku-5-5** | 0.91 | 34,613 | 1 | effort medium |
-| 5 | **claude-sonnet-5-5** | 0.87 | 33,329 | 1 | effort medium |
-| - | *careful (scripted)* | 0.66 | 25,373 | 1 | reference |
-| 6 | **gpt-5.4-mini** | 0.60 | 23,020 | 1 | effort medium |
-| 7 | **gemini-3.5-flash-lite** | 0.00 | 143 | 1 | effort medium, bankrupt day 27.5 |
-| - | *random (mean of 10)* | 0.00 | 31 | 1 | reference |
-<!-- leaderboard:end -->
-
-> **Read this as a smoke test, not a leaderboard.** It is one seed. The measured per-seed spread of paired score
-> differences is about 0.78, so a reliable ranking needs about 80 seeds, and even then only gaps of about ΔS ≥ 0.25
-> can be resolved. On this particular seed, careful play also scores below greedy.
-
-What happened:
-- **gpt-6.2-sol** beat the greedy reference by 25% in about 8 minutes of play.
-- **muse-wonder-1.0** (1.03) narrowly beat greedy, and **muse-spark-1.3** (0.93) came close. Both finished all 150 days
-  without sinking or making an invalid move.
-- **claude-haiku-5-5** (0.91) and **claude-sonnet-5-5** (0.87) both finished all 150 days without sinking. Their 0.04 gap is
-  far below what one seed can resolve, so on this evidence they are tied.
-- **gpt-5.4-mini** used 279k output tokens over 126 calls and still finished below greedy.
-- **gemini-3.5-flash-lite** made a good first trade, then spent almost all its cash on the ship upgrade, which also raised
-  its daily wage. After that it sailed back and forth between two ports with an empty hold until wages bankrupted it.
-
-All logs are in `runs/smoke/` and replay exactly with `python -m tradewinds.runner --replay <log>`.
-
-## Quick start
-
-Requires Python ≥3.10 and [uv](https://github.com/astral-sh/uv).
+<br>
 
 ```bash
 uv venv --python 3.12 && uv pip install -e ".[openai]"
 
-# Play the scripted baselines and run the acceptance gates (free, local)
+# Free and local: scripted baselines + acceptance gates
 uv run python -m tradewinds.gates --seeds 1000-1079 --workers 8
 
-# Test the harness without any API calls
+# Test the harness with a fake client (no API calls)
 uv run python -m tradewinds.runner --agent anthropic:claude-opus-5-5 --effort medium --seeds 3000-3000 --dry-run --out runs/dry
 
-# Live runs (--effort is required, so models are compared at an explicit setting)
-export ANTHROPIC_API_KEY=...   # Anthropic
-uv run python -m tradewinds.runner --agent anthropic:claude-opus-5-5 --effort medium --seeds 3000-3000 --out runs/smoke
+# Live runs (--effort is required so models are compared at an explicit setting)
+export ANTHROPIC_API_KEY=...
+uv run python -m tradewinds.runner --agent anthropic:claude-sonnet-5-5 --effort medium --seeds 3000-3000 --out runs/smoke
 
-export OPENAI_API_KEY=...      # OpenAI (uses the Responses API automatically)
+export OPENAI_API_KEY=...                                   # OpenAI (Responses API used automatically)
 uv run python -m tradewinds.runner --agent openai:gpt-6.2-sol --effort medium --seeds 3000-3000 --out runs/smoke
 
-# Any OpenAI-compatible endpoint, e.g. Gemini
 export OPENAI_API_KEY=$GEMINI_API_KEY OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 uv run python -m tradewinds.runner --agent openai:gemini-3.5-flash-lite --effort medium --seeds 3000-3000 --out runs/smoke
 
-# Every live run regenerates results/leaderboard.svg and the README table automatically.
-# To rebuild them by hand from a directory of logs:
-uv run python -m tradewinds.report --runs runs/smoke
-
-# Meta Model API (Muse models)
-export OPENAI_API_KEY=$META_API_KEY OPENAI_BASE_URL=https://api.meta.ai/v1
+export OPENAI_API_KEY=$META_API_KEY OPENAI_BASE_URL=https://api.meta.ai/v1   # Meta Model API (Muse)
 uv run python -m tradewinds.runner --agent openai:muse-spark-1.3 --effort medium --seeds 3000-3000 --out runs/smoke
 
-# Replay a log and score a set of runs
-uv run python -m tradewinds.runner --replay runs/smoke/openai_gpt-6.2-sol/3000.jsonl
-uv run python -m tradewinds.score --runs runs/ --gates runs/gates-test.json
+# Second pass (learning test): control | reflection | feedback on a new map
+uv run python -m tradewinds.learning --agent anthropic:claude-haiku-5-5 --variant reflection
+
+# Rebuild every chart, table and results/metrics.md by hand
+uv run python -m tradewinds.report --runs runs/smoke && uv run python -m tradewinds.learning --report
 ```
 
-Run the tests with `uv run python -m unittest discover -s tests -v`. They cover determinism (including across processes with
-different hash seeds), common random numbers, replay, and a 200-seed fuzz test with the loss-cap invariants.
+Every live run regenerates the charts and the tables in this README automatically. Tests:
+`uv run python -m unittest discover -s tests -v` (determinism across processes, common random numbers, replay, and a
+200-seed fuzz test). **Ollama:** local models need a context window of at least ~8k tokens; the 4,096 default silently
+truncates the prompt.
 
-**Ollama.** Local models need a context window of at least ~8k tokens. Ollama's default of 4,096 silently truncates the
-prompt.
-
-### Seed ranges
-
-| Range | Use |
+| Seeds | Use |
 |---|---|
-| 0-119 | Used for tuning and verification. Do not use them for scoring. |
+| 0-119 | Used for tuning and verification; don't score on them |
 | 1000-1079 | Pre-registered acceptance gate run |
-| 2000-2079 | Test set (80 seeds), screened by G3 in `runs/gates-test.json` |
-| 3000-3009 | Public dev seeds |
+| 2000-2079 | 80-seed test set (public in this repo; for a held-out leaderboard, pick and screen a fresh private range) |
+| 3000-3009 | Public dev seeds (the leaderboard above uses 3000; the learning test uses 3001) |
 
-Because this repository is public, the test range is public too. For a held-out leaderboard, pick a fresh seed range,
-run `tradewinds.gates` on it once to produce `kept_seeds`, and keep the range private.
+</details>
 
-## Repository layout
+<details>
+<summary><b>🗂️ What's in the repo</b></summary>
+
+<br>
 
 ```
-tradewinds/          game engine, baselines, runner, scoring, gates
-  agents/            Anthropic and OpenAI-compatible adapters, fake clients for --dry-run
+tradewinds/          game engine, baselines, runner, scoring, gates, debrief, learning test, report + visuals
+  agents/            Anthropic and OpenAI-compatible adapters (OpenAI, Gemini, Meta, OpenRouter, Ollama)
   rules.md           the rules prompt every model receives
-tests/               determinism, CRN, replay and fuzz tests
-runs/smoke/          logs of the model runs above
-results/             leaderboard.svg + leaderboard.json (auto-generated) and a baseline-score cache
-discussion/          design debate (3 rounds) and decision.md, the spec
+  pricing.py         list prices used for cost per game (with sources and date)
+tests/               determinism, common random numbers, replay and fuzz tests
+runs/smoke/          first-pass game logs (replayable)
+runs/pass2/          second-pass logs and the lessons each model received
+results/             auto-generated charts, leaderboard data and metrics.md
+discussion/          the 3-round design debate and the final spec
 build/               build plan, interface contract and verification log
-prompts/, launch.sh  the multi-agent setup that designed and built this (one Opus leader, three Sonnet agents)
+prompts/, launch.sh  the multi-agent setup that designed and built this
 ```
 
-## How it was built
+</details>
 
-Shipwreck was designed and built by a team of AI agents: an Opus leader and three Sonnet agents (game design, benchmark
-methodology, feasibility and verification). They debated the design over three rounds (`discussion/`), then built it in
-parallel against a frozen interface contract, with one agent acting as an independent verifier (`build/`). Balance was tuned
-by changing numbers only, never by adding mechanics, and the baselines and settings were frozen before the final acceptance run.
+<details>
+<summary><b>🤖 How it was built</b></summary>
 
-## Known limitations
+<br>
 
-- **Resolution.** At 80 seeds, only score gaps of about ΔS ≥ 0.25 are reliable. Trajectories diverge early and compound,
-  so seed variance is high.
-- **Most of the careful heuristic's edge comes from avoiding sinking.** On seeds where greedy did not sink, the information-handling edge
-  is small (+0.13). Strengthening the value of information is the main v1.1 goal.
-- **G1 and G4 pass narrowly.** G1's margin was 0.156 against a 0.15 threshold; G4's median top-route share is 33-38%
-  against a 40% threshold.
-- Greedy grows to 11-19× its starting wealth. Capping compounding (not trade margins) is planned for v1.1.
+Shipwreck was designed and built by a small team of AI agents: one Opus leader and three Sonnet agents covering game
+design, benchmark methodology, and feasibility and verification. They debated the design over three rounds
+([`discussion/`](discussion)), then built it in parallel against a frozen interface contract, with one agent acting as an
+independent verifier ([`build/`](build)). Balance was tuned by changing numbers only, never by adding mechanics, and the
+baselines and settings were frozen before a pre-registered acceptance run.
+
+</details>
+
+<details>
+<summary><b>⚠️ Known limitations</b></summary>
+
+<br>
+
+- **Resolution:** at 80 seeds, only score gaps of about 0.25 or more are reliable. Games diverge early and compound.
+- **Risk beats information:** most of the careful heuristic's edge over greedy comes from avoiding sinking. The value
+  of information handling is small; strengthening it is the main v1.1 goal.
+- **Narrow gates:** G1 passed by 0.006 over its threshold, and G4 is close to its 40% limit.
+- **Effort isn't equal across providers:** every model ran at `medium`, but each provider calibrates that differently.
+- **Time depends on the provider:** wall-clock time includes API latency and load. Output tokens are the reproducible
+  measure of thinking effort.
+
+</details>

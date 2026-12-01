@@ -1,0 +1,15 @@
+Profitable run but trailed the greedy baseline, so efficiency not edge was the problem.
+
+What went right: always sailed loaded and nearly full, upgraded to larger hold early while keeping a wage buffer, never went bankrupt, zero invalid actions, minimal storm damage with little repair needed.
+
+What went wrong: a few sales at a loss from trusting stale quotes, sales too concentrated in single large lots into one port which depressed price via own impact, and too cautious on pirates - always paid even when win chance was fair, giving up bounty and paying tolls. Growth stalled mid-late game, suggesting chasing faded booms and holding cargo too long.
+
+Rules for next game:
+Keep 15+ days wages in gold at all times, never risk crew walk-off. Upgrade as soon as affordable with buffer left.
+Never sail empty, sail as full as possible.
+Limit sale size per port-good to avoid self impact; split large inventory across two demand ports.
+Distrust old quotes: an unusually high quote seen many days ago has likely mean-reverted. Buy info or dock to refresh before committing a long voyage, do not chase old booms, gluts or rival-dump news.
+Prefer produce-cheap to demand-expensive runs, sell quickly and keep moving, minimize waiting.
+Repair to full when cheap in port, never enter storm-risk zone with low hull.
+Pirates: if hull healthy and win chance clearly favorable fight for bounty, if weak pay when affordable, otherwise flee. Never risk sinking.
+Liquidate all cargo well before the final day, leftover is scored at a discount.
