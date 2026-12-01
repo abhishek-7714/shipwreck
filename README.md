@@ -5,7 +5,7 @@ turn-based merchant-captain game inspired by the *Pirates!* genre. Every model p
 and its score is how much wealth it builds in 150 in-game days without going broke or sinking.
 
 The game engine is a small, dependency-free Python package called `tradewinds`. Model adapters cover Anthropic and any
-OpenAI-compatible API (OpenAI, Gemini, OpenRouter, Ollama).
+OpenAI-compatible API (OpenAI, Gemini, Meta, OpenRouter, Ollama).
 
 ---
 
@@ -80,12 +80,14 @@ Scores on seed 3000. Regenerated automatically after every run.
 | Rank | Player | Score S | Mean net worth | Seeds | Notes |
 |---|---|---|---|---|---|
 | 1 | **gpt-6.2-sol** | 1.25 | 47,899 | 1 | effort medium |
+| 2 | **muse-wonder-1.0** | 1.03 | 39,399 | 1 | effort medium |
 | - | *greedy (scripted)* | 1.00 | 38,200 | 1 | reference |
-| 2 | **claude-haiku-5-5** | 0.91 | 34,613 | 1 | effort medium |
-| 3 | **claude-sonnet-5-5** | 0.87 | 33,329 | 1 | effort medium |
+| 3 | **muse-spark-1.3** | 0.93 | 35,638 | 1 | effort medium |
+| 4 | **claude-haiku-5-5** | 0.91 | 34,613 | 1 | effort medium |
+| 5 | **claude-sonnet-5-5** | 0.87 | 33,329 | 1 | effort medium |
 | - | *careful (scripted)* | 0.66 | 25,373 | 1 | reference |
-| 4 | **gpt-5.4-mini** | 0.60 | 23,020 | 1 | effort medium |
-| 5 | **gemini-3.5-flash-lite** | 0.00 | 143 | 1 | effort medium, bankrupt day 27.5 |
+| 6 | **gpt-5.4-mini** | 0.60 | 23,020 | 1 | effort medium |
+| 7 | **gemini-3.5-flash-lite** | 0.00 | 143 | 1 | effort medium, bankrupt day 27.5 |
 | - | *random (mean of 10)* | 0.00 | 31 | 1 | reference |
 <!-- leaderboard:end -->
 
@@ -95,6 +97,8 @@ Scores on seed 3000. Regenerated automatically after every run.
 
 What happened:
 - **gpt-6.2-sol** beat the greedy reference by 25% in about 8 minutes of play.
+- **muse-wonder-1.0** (1.03) narrowly beat greedy, and **muse-spark-1.3** (0.93) came close. Both finished all 150 days
+  without sinking or making an invalid move.
 - **claude-haiku-5-5** (0.91) and **claude-sonnet-5-5** (0.87) both finished all 150 days without sinking. Their 0.04 gap is
   far below what one seed can resolve, so on this evidence they are tied.
 - **gpt-5.4-mini** used 279k output tokens over 126 calls and still finished below greedy.
@@ -130,6 +134,10 @@ uv run python -m tradewinds.runner --agent openai:gemini-3.5-flash-lite --effort
 # Every live run regenerates results/leaderboard.svg and the README table automatically.
 # To rebuild them by hand from a directory of logs:
 uv run python -m tradewinds.report --runs runs/smoke
+
+# Meta Model API (Muse models)
+export OPENAI_API_KEY=$META_API_KEY OPENAI_BASE_URL=https://api.meta.ai/v1
+uv run python -m tradewinds.runner --agent openai:muse-spark-1.3 --effort medium --seeds 3000-3000 --out runs/smoke
 
 # Replay a log and score a set of runs
 uv run python -m tradewinds.runner --replay runs/smoke/openai_gpt-6.2-sol/3000.jsonl
