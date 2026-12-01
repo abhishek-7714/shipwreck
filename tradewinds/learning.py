@@ -47,22 +47,27 @@ def lessons_for(agent, variant: str, pass1_log: pathlib.Path) -> str | None:
     return agent.complete(agent.rules, debrief.REFLECT_PROMPT + debrief.summary(facts, greedy))[:2500]
 
 
-def run(spec, effort, variant, seed, pass1_dir, pass1_seed, out, dry_run=False):
+def run(spec, effort, variant, seed, pass1_dir, pass1_seed, out, dry_run=False, fresh=False):
     pass1_log = pathlib.Path(pass1_dir) / agent_dir(spec, 0) / f"{pass1_seed}.jsonl"
     if not pass1_log.exists():
         raise SystemExit(f"no pass-1 log for {spec}: {pass1_log}")
     agent = make_agent(spec, seed, effort=effort, dry_run=dry_run)
     tag = f"[{spec.split(':', 1)[1]} | {variant}]"
-    text = lessons_for(agent, variant, pass1_log)
     dest = pathlib.Path(out) / variant / agent_dir(spec, 0)
     dest.mkdir(parents=True, exist_ok=True)
+    saved = dest / f"{seed}.lessons.txt"
+    if saved.exists() and not fresh:  # resuming: the model gets exactly the lessons it had before (no new call)
+        text = saved.read_text().strip()
+        print(f"{tag} reusing saved lessons ({len(text)} chars)", flush=True)
+    else:
+        text = lessons_for(agent, variant, pass1_log)
     if text:
         agent.add_lessons(text, variant, str(pass1_log))
         (dest / f"{seed}.lessons.txt").write_text(text + "\n")
         print(f"{tag} lessons given to the model:\n{text}\n", flush=True)
     else:
         print(f"{tag} no lessons (control)\n", flush=True)
-    rec = run_episode(agent, seed, dest / f"{seed}.jsonl", live=tag)
+    rec = run_episode(agent, seed, dest / f"{seed}.jsonl", live=tag, resume=not fresh)
     print(f"{tag} FINAL net worth {rec['net_worth']:,.0f}  {rec['info']}", flush=True)
     if not dry_run:
         generate(out)
@@ -186,6 +191,7 @@ def main(argv=None):
     ap.add_argument("--pass1-seed", type=int, default=3000)
     ap.add_argument("--out", default="runs/pass2")
     ap.add_argument("--dry-run", action="store_true", help="fake client, no API calls")
+    ap.add_argument("--fresh", action="store_true", help="start over (new lessons, new game) instead of resuming")
     ap.add_argument("--report", action="store_true", help="only rebuild the chart and README table")
     a = ap.parse_args(argv)
     if a.report:
@@ -193,7 +199,7 @@ def main(argv=None):
         return
     if not (a.agent and a.variant):
         ap.error("--agent and --variant are required")
-    run(a.agent, a.effort, a.variant, a.seed, a.pass1_dir, a.pass1_seed, a.out, a.dry_run)
+    run(a.agent, a.effort, a.variant, a.seed, a.pass1_dir, a.pass1_seed, a.out, a.dry_run, a.fresh)
 
 
 if __name__ == "__main__":

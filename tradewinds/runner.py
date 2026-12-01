@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import importlib
 import json
+import os
 import time
 import pathlib
 import sys
@@ -54,8 +55,37 @@ def agent_dir(spec: str, run_idx: int) -> str:
     return f"{base}-r{run_idx}" if spec == "random" else base
 
 
-def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_ENGINE, live: str | None = None) -> dict:
-    """Play one episode, optionally writing the JSONL log. Returns the final record."""
+def _resumable(out_path, header, engine, env):
+    """Load a stopped game for the same agent/seed/engine/config/lessons and replay it on `env`.
+    Returns (old_header, steps, prior_wall_secs, prior_usage) or None. Every replayed step is checked against the
+    logged observation hash, so a resumed game is provably the same game."""
+    p = pathlib.Path(out_path)
+    partial = p.with_name(p.stem + ".partial.jsonl")
+    src = partial if partial.exists() else p if p.exists() else None
+    if src is None:
+        return None
+    lines = [json.loads(x) for x in src.read_text().splitlines() if x.strip()]
+    if not lines or lines[0].get("type") != "header":
+        return None
+    old, final = lines[0], next((x for x in lines if x.get("type") == "final"), None)
+    if final is not None and not final["info"].get("harness_failure"):
+        return None  # a finished game is never resumed
+    same = all(old.get(k) == header.get(k) for k in ("agent", "seed", "engine_version", "config_hash", "lessons", "effort"))
+    steps = [x for x in lines if x.get("type") == "step"]
+    if not same or not steps:
+        return None
+    for st in steps:
+        if obs_hash(env.step(st["action"])) != st["obs_hash"]:
+            return "mismatch"
+    usage = (final or {}).get("usage") or steps[-1].get("u") or {}
+    wall = (final or {}).get("wall_secs") or sum(st.get("secs") or 0 for st in steps)
+    return old, steps, wall, usage
+
+
+def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_ENGINE, live: str | None = None,
+                resume: bool = True) -> dict:
+    """Play one episode, writing the JSONL log as it goes (resumable). If a stopped game for the same agent and seed
+    exists at `out_path` and `resume` is true, its moves are replayed (no model calls) and play continues."""
     engine = importlib.import_module(engine_module)
     env = engine.Env(seed)
     obs = env.reset()
@@ -63,7 +93,33 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
               "config_hash": getattr(getattr(env, "config", None), "hash", lambda: "default")()}
     header.update(getattr(agent, "header", lambda: {})())
     header["started_at"] = time.time()  # wall clock is logged only; it never reaches the engine or the observation
-    lines, failure, i, t_game = [header], None, 0, time.monotonic()
+    prior, prior_wall = None, 0.0
+    if out_path is not None and resume:
+        prior = _resumable(out_path, header, engine, env)
+        if prior == "mismatch":  # logged game no longer replays on this engine: start over
+            env = engine.Env(seed)
+            prior = None
+        obs = engine.observe.build(env) if prior else env.reset()
+    lines = [header]
+    if prior:
+        old, steps, prior_wall, usage = prior
+        header = dict(old, resumed=old.get("resumed", []) + [{"at_step": len(steps), "at": time.time()}])
+        lines = [header] + steps
+        if hasattr(agent, "_usage"):
+            for k, v in usage.items():
+                if k in agent._usage:
+                    agent._usage[k] += int(v or 0)
+        if live:
+            print(f"{live} resuming at step {len(steps)} (day {obs['day']:g}), replayed without model calls", flush=True)
+    sink = None
+    if out_path is not None:
+        p = pathlib.Path(out_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        partial = p.with_name(p.stem + ".partial.jsonl")
+        sink = partial.open("w")
+        sink.write("".join(json.dumps(x, sort_keys=True) + "\n" for x in lines))
+        sink.flush()
+    failure, i, t_game = None, len(lines) - 1, time.monotonic()
     while not env.done():
         if i >= MAX_STEPS:
             failure = f"engine did not terminate after {MAX_STEPS} steps"
@@ -78,11 +134,15 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
         step = {"type": "step", "i": i, "obs_hash": obs_hash(obs), "action": action,
                 "result_ok": bool((obs.get("last_action_result") or {}).get("ok", True)),
                 "nw": env.net_worth(),  # extra field (not in the contract): for the max-drawdown metric
-                "secs": round(time.monotonic() - t0, 2)}  # agent decision time
+                "secs": round(time.monotonic() - t0, 2),  # agent decision time
+                "u": agent.usage()}  # cumulative usage, so a crashed game can resume with complete cost
         meta = getattr(agent, "last_meta", None)
         if meta:
             step["meta"] = meta
         lines.append(step)
+        if sink:
+            sink.write(json.dumps(step, sort_keys=True) + "\n")
+            sink.flush()
         if live:  # one line per decision, for watching a run in a terminal
             brief = {k: v for k, v in action.items() if k != "notes"}
             print(f"{live} day {obs['day']:5.1f}  gold {obs['gold']:>7.0f}  NW {step['nw']:>7.0f}  "
@@ -91,12 +151,12 @@ def run_episode(agent, seed: int, out_path=None, engine_module: str = DEFAULT_EN
     info = dict(env.info())
     info["harness_failure"] = failure
     final = {"type": "final", "net_worth": env.net_worth(), "info": info, "usage": agent.usage(),
-             "wall_secs": round(time.monotonic() - t_game, 1)}
+             "wall_secs": round(prior_wall + time.monotonic() - t_game, 1)}
     lines.append(final)
-    if out_path is not None:
-        p = pathlib.Path(out_path)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in lines))
+    if sink:
+        sink.write(json.dumps(final, sort_keys=True) + "\n")
+        sink.close()
+        os.replace(partial, p)  # complete log (finished or stopped) replaces any older one
     return {"seed": seed, "agent": agent.name, **final}
 
 
@@ -125,7 +185,8 @@ def _job(args):
     spec, seed, run_idx, out, dry_run, effort, engine_module, *rest = args
     agent = make_agent(spec, seed, run_idx, dry_run, effort)
     path = pathlib.Path(out) / agent_dir(spec, run_idx) / f"{seed}.jsonl"
-    rec = run_episode(agent, seed, path, engine_module, live=f"[{spec.split(':')[-1]}]" if rest and rest[0] else None)
+    live = f"[{spec.split(':')[-1]}]" if rest and rest[0] else None
+    rec = run_episode(agent, seed, path, engine_module, live=live, resume=not (len(rest) > 1 and rest[1]))
     return {"spec": spec, "run_idx": run_idx, "seed": seed, "net_worth": rec["net_worth"], "info": rec["info"]}
 
 
@@ -141,6 +202,7 @@ def main(argv=None):
     ap.add_argument("--engine-module", default=DEFAULT_ENGINE, help=argparse.SUPPRESS)
     ap.add_argument("--replay", help="replay a JSONL log and verify it")
     ap.add_argument("--live", action="store_true", help="print one line per decision while playing")
+    ap.add_argument("--fresh", action="store_true", help="start over instead of resuming a stopped game")
     a = ap.parse_args(argv)
     if a.replay:
         ok, nw = replay(a.replay, a.engine_module)
@@ -148,7 +210,7 @@ def main(argv=None):
         return 0 if ok else 1
     if not a.agent:
         ap.error("--agent is required")
-    jobs = [(a.agent, s, r, a.out, a.dry_run, a.effort, a.engine_module, a.live)
+    jobs = [(a.agent, s, r, a.out, a.dry_run, a.effort, a.engine_module, a.live, a.fresh)
             for s in parse_seeds(a.seeds) for r in range(a.repeats)]
     if a.workers > 1:
         with ProcessPoolExecutor(a.workers) as ex:

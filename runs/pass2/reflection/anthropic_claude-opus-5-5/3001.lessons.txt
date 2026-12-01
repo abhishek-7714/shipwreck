@@ -1,0 +1,22 @@
+Lessons from the previous game (finished 37.6k, slightly below a simple greedy trader at 38.2k).
+
+What went right:
+- No invalid actions, no sales at a loss, holds about 94% full, almost no idle waiting, and trading until the last days.
+- The upgrade paid off hugely. Most profit came from repeatedly running the single best producer-to-demander spread for one high-value good. Some of those runs tripled the money.
+- Paying pirate tolls when p_win was around 0.5 or lower kept the hull and cargo safe. There were no disasters.
+
+What went wrong:
+- The upgrade came at day 22. Net worth grew slowly before it, so buy it as soon as gold covers 1,500 plus a buffer for wages and a cargo.
+- Growth flattened after the midgame (about 5k per 25 days, against about 12k earlier). I probably kept hammering the same lane, so my own price impact and rivals ate the margin. I also underused the other goods and lanes.
+- I lost narrowly to a greedy script, so per-voyage choices weren't sharp enough.
+
+Rules for next game:
+1. Rank every option by expected profit per day, not per unit. Use the destination's demanded goods, a stale-quote discount and voyage length.
+2. Upgrade as early as affordable.
+3. Never sail empty if any positive-spread cargo exists. Chain sell and then buy at each port.
+4. Rotate between 2-3 profitable lanes so each port's price recovers (5-day half-life). Split big sales across ports when the next port also demands the good.
+5. Spend 60 gold on buy_info before committing a full hold to a long voyage on old quotes.
+6. Chase booms and port reopenings when they are near; avoid ports where rivals just dumped.
+7. Pay the toll when p_win is below 0.6. Fight only with high p_win, a healthy hull and cheap cargo.
+8. Keep the hull above 40 and avoid sailing into forecast storms.
+9. Plan the last 10 days so the hold is sold out by day 150.

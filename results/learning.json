@@ -38,6 +38,30 @@
    },
    "pass1_S": 0.9060287402355017
   },
+  "claude-opus-5-5": {
+   "agent": "anthropic:claude-opus-5-5",
+   "control": {
+    "S": 0.8576034066650688,
+    "nw": 23079.78,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 8.376666666666667,
+    "output_tokens": 50180,
+    "cost": 2.3908944
+   },
+   "feedback": {
+    "S": 0.9232757195223683,
+    "nw": 24847.15,
+    "bankrupt": false,
+    "sunk": false,
+    "day": 150.0,
+    "minutes": 8.685,
+    "output_tokens": 53017,
+    "cost": 2.4673936000000003
+   },
+   "pass1_S": 0.9832963795259593
+  },
   "claude-sonnet-5-5": {
    "agent": "anthropic:claude-sonnet-5-5",
    "control": {

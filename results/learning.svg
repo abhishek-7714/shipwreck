@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="792" height="458" viewBox="0 0 792 458" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="516" viewBox="0 0 792 516" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 <title id="t">Shipwreck second-pass benchmark</title><desc id="d">Score S on seed 3001 per model for control, self-reflection and feedback.</desc><style>:root{--bg:#fff;--fg:#191919;--fg2:#666;--grid:#e8e8e8;--control:#8a8a8a;--reflection:#257de0;--feedback:#f47230;}@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#efefef;--fg2:#9c9c9c;--grid:#262c33;--control:#8a8a8a;--reflection:#338ced;--feedback:#e76624;}}text{fill:var(--fg)} .s{fill:var(--fg2)} .g{stroke:var(--grid)} .r{stroke:var(--fg2)}</style>
-<rect width="792" height="458" rx="8" fill="var(--bg)"/><g transform="translate(16,12)">
+<rect width="792" height="516" rx="8" fill="var(--bg)"/><g transform="translate(16,12)">
 <text x="0" y="22" font-size="17" font-weight="600">Shipwreck second pass: learning from mistakes</text>
 <text class="s" x="0" y="42" font-size="12.5">Score S on seed 3001 (new map) · random = 0, greedy = 1 · updated 2026-12-01</text>
 <rect x="0" y="56" width="12" height="12" rx="3" fill="var(--control)"/><text x="18" y="66" font-size="12">Control (no lessons)</text>
 <rect x="170" y="56" width="12" height="12" rx="3" fill="var(--reflection)"/><text x="188" y="66" font-size="12">Self-reflection</text>
 <rect x="305" y="56" width="12" height="12" rx="3" fill="var(--feedback)"/><text x="323" y="66" font-size="12">Feedback</text>
-<line class="r" x1="190.0" x2="190.0" y1="96" y2="400" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="190.0" y="90" font-size="11" text-anchor="middle">random</text>
-<line class="r" x1="510.0" x2="510.0" y1="96" y2="400" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="510.0" y="90" font-size="11" text-anchor="middle">greedy</text>
+<line class="r" x1="190.0" x2="190.0" y1="96" y2="458" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="190.0" y="90" font-size="11" text-anchor="middle">random</text>
+<line class="r" x1="510.0" x2="510.0" y1="96" y2="458" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="510.0" y="90" font-size="11" text-anchor="middle">greedy</text>
 <text x="178" y="129.0" font-size="13" text-anchor="end">muse-wonder-1.0</text>
 <rect x="190.0" y="104" width="337.7" height="12" rx="3" fill="var(--control)"><title>muse-wonder-1.0 Control (no lessons): S 1.06</title></rect>
 <text x="533.7" y="114" font-size="11.5" font-weight="600">1.06<tspan class="s" font-weight="400"></tspan></text>
@@ -15,32 +15,37 @@
 <text x="529.9" y="128" font-size="11.5" font-weight="600">1.04<tspan class="s" font-weight="400"> (-0.01)</tspan></text>
 <rect x="190.0" y="132" width="316.6" height="12" rx="3" fill="var(--feedback)"><title>muse-wonder-1.0 Feedback: S 0.99</title></rect>
 <text x="512.6" y="142" font-size="11.5" font-weight="600">0.99<tspan class="s" font-weight="400"> (-0.07)</tspan></text>
-<text x="178" y="187.0" font-size="13" text-anchor="end">claude-sonnet-5-5</text>
-<rect x="190.0" y="162" width="268.8" height="12" rx="3" fill="var(--control)"><title>claude-sonnet-5-5 Control (no lessons): S 0.84</title></rect>
-<text x="464.8" y="172" font-size="11.5" font-weight="600">0.84<tspan class="s" font-weight="400"></tspan></text>
-<rect x="190.0" y="176" width="283.1" height="12" rx="3" fill="var(--reflection)"><title>claude-sonnet-5-5 Self-reflection: S 0.88</title></rect>
-<text x="479.1" y="186" font-size="11.5" font-weight="600">0.88<tspan class="s" font-weight="400"> (+0.04)</tspan></text>
-<rect x="190.0" y="190" width="256.2" height="12" rx="3" fill="var(--feedback)"><title>claude-sonnet-5-5 Feedback: S 0.80</title></rect>
-<text x="452.2" y="200" font-size="11.5" font-weight="600">0.80<tspan class="s" font-weight="400"> (-0.04)</tspan></text>
-<text x="178" y="245.0" font-size="13" text-anchor="end">muse-spark-1.3</text>
-<rect x="190.0" y="220" width="257.6" height="12" rx="3" fill="var(--control)"><title>muse-spark-1.3 Control (no lessons): S 0.81</title></rect>
-<text x="453.6" y="230" font-size="11.5" font-weight="600">0.81<tspan class="s" font-weight="400"></tspan></text>
-<rect x="190.0" y="234" width="292.6" height="12" rx="3" fill="var(--reflection)"><title>muse-spark-1.3 Self-reflection: S 0.91</title></rect>
-<text x="488.6" y="244" font-size="11.5" font-weight="600">0.91<tspan class="s" font-weight="400"> (+0.11)</tspan></text>
-<rect x="190.0" y="248" width="119.2" height="12" rx="3" fill="var(--feedback)"><title>muse-spark-1.3 Feedback: S 0.37</title></rect>
-<text x="315.2" y="258" font-size="11.5" font-weight="600">0.37<tspan class="s" font-weight="400"> (-0.43)</tspan></text>
-<text x="178" y="303.0" font-size="13" text-anchor="end">claude-haiku-5-5</text>
-<rect x="190.0" y="278" width="175.1" height="12" rx="3" fill="var(--control)"><title>claude-haiku-5-5 Control (no lessons): S 0.55</title></rect>
-<text x="371.1" y="288" font-size="11.5" font-weight="600">0.55<tspan class="s" font-weight="400"></tspan></text>
-<rect x="190.0" y="292" width="276.7" height="12" rx="3" fill="var(--reflection)"><title>claude-haiku-5-5 Self-reflection: S 0.86</title></rect>
-<text x="472.7" y="302" font-size="11.5" font-weight="600">0.86<tspan class="s" font-weight="400"> (+0.32)</tspan></text>
-<rect x="190.0" y="306" width="170.2" height="12" rx="3" fill="var(--feedback)"><title>claude-haiku-5-5 Feedback: S 0.53</title></rect>
-<text x="366.2" y="316" font-size="11.5" font-weight="600">0.53<tspan class="s" font-weight="400"> (-0.02)</tspan></text>
-<text x="178" y="361.0" font-size="13" text-anchor="end">gemini-3.5-flash-lite</text>
-<rect x="190.0" y="336" width="165.7" height="12" rx="3" fill="var(--control)"><title>gemini-3.5-flash-lite Control (no lessons): S 0.52</title></rect>
-<text x="361.7" y="346" font-size="11.5" font-weight="600">0.52<tspan class="s" font-weight="400"></tspan></text>
-<rect x="190.0" y="350" width="292.9" height="12" rx="3" fill="var(--reflection)"><title>gemini-3.5-flash-lite Self-reflection: S 0.92</title></rect>
-<text x="488.9" y="360" font-size="11.5" font-weight="600">0.92<tspan class="s" font-weight="400"> (+0.40)</tspan></text>
-<rect x="190.0" y="364" width="114.1" height="12" rx="3" fill="var(--feedback)"><title>gemini-3.5-flash-lite Feedback: S 0.36</title></rect>
-<text x="310.1" y="374" font-size="11.5" font-weight="600">0.36<tspan class="s" font-weight="400"> (-0.16)</tspan></text>
+<text x="178" y="187.0" font-size="13" text-anchor="end">claude-opus-5-5</text>
+<rect x="190.0" y="162" width="274.4" height="12" rx="3" fill="var(--control)"><title>claude-opus-5-5 Control (no lessons): S 0.86</title></rect>
+<text x="470.4" y="172" font-size="11.5" font-weight="600">0.86<tspan class="s" font-weight="400"></tspan></text>
+<rect x="190.0" y="190" width="295.4" height="12" rx="3" fill="var(--feedback)"><title>claude-opus-5-5 Feedback: S 0.92</title></rect>
+<text x="491.4" y="200" font-size="11.5" font-weight="600">0.92<tspan class="s" font-weight="400"> (+0.07)</tspan></text>
+<text x="178" y="245.0" font-size="13" text-anchor="end">claude-sonnet-5-5</text>
+<rect x="190.0" y="220" width="268.8" height="12" rx="3" fill="var(--control)"><title>claude-sonnet-5-5 Control (no lessons): S 0.84</title></rect>
+<text x="464.8" y="230" font-size="11.5" font-weight="600">0.84<tspan class="s" font-weight="400"></tspan></text>
+<rect x="190.0" y="234" width="283.1" height="12" rx="3" fill="var(--reflection)"><title>claude-sonnet-5-5 Self-reflection: S 0.88</title></rect>
+<text x="479.1" y="244" font-size="11.5" font-weight="600">0.88<tspan class="s" font-weight="400"> (+0.04)</tspan></text>
+<rect x="190.0" y="248" width="256.2" height="12" rx="3" fill="var(--feedback)"><title>claude-sonnet-5-5 Feedback: S 0.80</title></rect>
+<text x="452.2" y="258" font-size="11.5" font-weight="600">0.80<tspan class="s" font-weight="400"> (-0.04)</tspan></text>
+<text x="178" y="303.0" font-size="13" text-anchor="end">muse-spark-1.3</text>
+<rect x="190.0" y="278" width="257.6" height="12" rx="3" fill="var(--control)"><title>muse-spark-1.3 Control (no lessons): S 0.81</title></rect>
+<text x="453.6" y="288" font-size="11.5" font-weight="600">0.81<tspan class="s" font-weight="400"></tspan></text>
+<rect x="190.0" y="292" width="292.6" height="12" rx="3" fill="var(--reflection)"><title>muse-spark-1.3 Self-reflection: S 0.91</title></rect>
+<text x="488.6" y="302" font-size="11.5" font-weight="600">0.91<tspan class="s" font-weight="400"> (+0.11)</tspan></text>
+<rect x="190.0" y="306" width="119.2" height="12" rx="3" fill="var(--feedback)"><title>muse-spark-1.3 Feedback: S 0.37</title></rect>
+<text x="315.2" y="316" font-size="11.5" font-weight="600">0.37<tspan class="s" font-weight="400"> (-0.43)</tspan></text>
+<text x="178" y="361.0" font-size="13" text-anchor="end">claude-haiku-5-5</text>
+<rect x="190.0" y="336" width="175.1" height="12" rx="3" fill="var(--control)"><title>claude-haiku-5-5 Control (no lessons): S 0.55</title></rect>
+<text x="371.1" y="346" font-size="11.5" font-weight="600">0.55<tspan class="s" font-weight="400"></tspan></text>
+<rect x="190.0" y="350" width="276.7" height="12" rx="3" fill="var(--reflection)"><title>claude-haiku-5-5 Self-reflection: S 0.86</title></rect>
+<text x="472.7" y="360" font-size="11.5" font-weight="600">0.86<tspan class="s" font-weight="400"> (+0.32)</tspan></text>
+<rect x="190.0" y="364" width="170.2" height="12" rx="3" fill="var(--feedback)"><title>claude-haiku-5-5 Feedback: S 0.53</title></rect>
+<text x="366.2" y="374" font-size="11.5" font-weight="600">0.53<tspan class="s" font-weight="400"> (-0.02)</tspan></text>
+<text x="178" y="419.0" font-size="13" text-anchor="end">gemini-3.5-flash-lite</text>
+<rect x="190.0" y="394" width="165.7" height="12" rx="3" fill="var(--control)"><title>gemini-3.5-flash-lite Control (no lessons): S 0.52</title></rect>
+<text x="361.7" y="404" font-size="11.5" font-weight="600">0.52<tspan class="s" font-weight="400"></tspan></text>
+<rect x="190.0" y="408" width="292.9" height="12" rx="3" fill="var(--reflection)"><title>gemini-3.5-flash-lite Self-reflection: S 0.92</title></rect>
+<text x="488.9" y="418" font-size="11.5" font-weight="600">0.92<tspan class="s" font-weight="400"> (+0.40)</tspan></text>
+<rect x="190.0" y="422" width="114.1" height="12" rx="3" fill="var(--feedback)"><title>gemini-3.5-flash-lite Feedback: S 0.36</title></rect>
+<text x="310.1" y="432" font-size="11.5" font-weight="600">0.36<tspan class="s" font-weight="400"> (-0.16)</tspan></text>
 </g></svg>

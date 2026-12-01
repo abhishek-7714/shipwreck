@@ -98,6 +98,7 @@ Pass 1 = each model's game on seed 3000. Pass 2 = seed 3001, a new map, played t
 | Model | Pass 1 S | Control | Self-reflection | Gain | Feedback | Gain | Time per game (C / R / F) |
 |---|---|---|---|---|---|---|---|
 | **muse-wonder-1.0** | 1.03 | 1.06 | 1.04 | -0.01 | 0.99 | -0.07 | 14 / 14 / 16 min |
+| **claude-opus-5-5** | 0.98 | 0.86 | - | - | 0.92 | +0.07 | 8 / - / 9 min |
 | **claude-sonnet-5-5** | 0.87 | 0.84 | 0.88 | +0.04 | 0.80 | -0.04 | 5 / 5 / 6 min |
 | **muse-spark-1.3** | 0.93 | 0.81 | 0.91 | +0.11 | 0.37 | -0.43 | 23 / 24 / 25 min |
 | **claude-haiku-5-5** | 0.91 | 0.55 | 0.86 | +0.32 | 0.53 | -0.02 | 10 / 11 / 9 min |
@@ -211,6 +212,8 @@ uv run python -m tradewinds.learning --agent anthropic:claude-haiku-5-5 --varian
 # Rebuild every chart, table and results/metrics.md by hand
 uv run python -m tradewinds.report --runs runs/smoke && uv run python -m tradewinds.learning --report
 ```
+
+**Saved games:** every game is written move by move and resumes automatically if it stops (out of credits, crash, Ctrl-C): the logged moves are replayed on the engine with no model calls, checked against the log, and play continues. Use `--fresh` to start over.
 
 Every live run regenerates the charts and the tables in this README automatically. Tests:
 `uv run python -m unittest discover -s tests -v` (determinism across processes, common random numbers, replay, and a

@@ -1,0 +1,2 @@
+A reviewer analysed your previous game and found these mistakes:
+- Your final net worth (37,562) was below a simple scripted greedy trader on the same map (38,200).
