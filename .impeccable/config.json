@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "tradewinds/web/static/index.html"
+        ],
+        "createdAt": "2026-12-01T09:36:10.844Z",
+        "reason": "Claude: the only match is the <kbd> keycap style; the thicker bottom edge is the intended key look, not a card accent"
+      }
+    ]
+  }
+}
