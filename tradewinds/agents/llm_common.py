@@ -12,7 +12,7 @@ import json
 import pathlib
 import time
 
-from ..runner import HarnessFailure
+from ..errors import HarnessFailure
 from .base import Agent
 
 RULES_PATH = pathlib.Path(__file__).resolve().parent.parent / "rules.md"

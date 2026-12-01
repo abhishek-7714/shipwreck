@@ -19,8 +19,7 @@ MAX_STEPS = 5000
 DEFAULT_ENGINE = "tradewinds.engine"
 
 
-class HarnessFailure(Exception):
-    """Raised by an agent after 5 consecutive unusable responses (decision §2). Not a game loss."""
+from .errors import HarnessFailure  # noqa: E402  (shared class; see errors.py)
 
 
 def obs_hash(obs: dict) -> str:
@@ -148,6 +147,14 @@ def main(argv=None):
         results = [_job(j) for j in jobs]
     for r in results:
         print(json.dumps(r, sort_keys=True))
+    if ":" in a.agent and not a.dry_run:  # live model run: refresh the leaderboard graph + README table
+        from .report import generate
+        try:
+            s = generate(a.out)
+            if s:
+                print(f"leaderboard updated: results/leaderboard.svg ({len(s['rows'])} players)")
+        except Exception as e:  # a report problem must never lose a finished run
+            print(f"leaderboard not updated: {type(e).__name__}: {e}", file=sys.stderr)
     return 0
 
 

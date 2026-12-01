@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="406" viewBox="0 0 792 406" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Shipwreck leaderboard</title><desc id="d">Score S per player on seed 3000; random = 0, greedy = 1. gpt-6.2-sol 1.25; greedy (scripted) 1.00; claude-haiku-5-5 0.91; claude-sonnet-5-5 0.87; careful (scripted) 0.66; gpt-5.4-mini 0.60; gemini-3.5-flash-lite 0.00</desc>
+<style>:root{--bg:#ffffff;--fg:#191919;--fg2:#666;--grid:#e8e8e8;--model:#257de0;--base:#8a8a8a}@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#efefef;--fg2:#9c9c9c;--grid:#262c33;--model:#338ced;--base:#8a8a8a}}text{fill:var(--fg)} .s{fill:var(--fg2)} .g{stroke:var(--grid)} .r{stroke:var(--fg2)}</style>
+<rect width="792" height="406" rx="8" fill="var(--bg)"/><g transform="translate(16,12)">
+<text x="0" y="22" font-size="17" font-weight="600">Shipwreck leaderboard</text>
+<text class="s" x="0" y="42" font-size="12.5">Score S on seed 3000 · random = 0, greedy = 1 · updated 2026-12-01</text>
+<rect x="0" y="56" width="12" height="12" rx="3" fill="var(--model)"/><text x="18" y="66" font-size="12">AI model</text><rect x="96" y="56" width="12" height="12" rx="3" fill="var(--base)"/><text x="114" y="66" font-size="12">Scripted baseline</text>
+<line class="g" x1="210.0" x2="210.0" y1="96" y2="348" stroke-width="1"/><text class="s" x="210.0" y="364" font-size="11" text-anchor="middle">0</text>
+<line class="g" x1="357.7" x2="357.7" y1="96" y2="348" stroke-width="1"/><text class="s" x="357.7" y="364" font-size="11" text-anchor="middle">0.5</text>
+<line class="g" x1="505.3" x2="505.3" y1="96" y2="348" stroke-width="1"/><text class="s" x="505.3" y="364" font-size="11" text-anchor="middle">1</text>
+<line class="r" x1="210.0" x2="210.0" y1="96" y2="348" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="210.0" y="90" font-size="11" text-anchor="middle">random</text>
+<line class="r" x1="505.3" x2="505.3" y1="96" y2="348" stroke-width="1.5" stroke-dasharray="4 3"/><text class="s" x="505.3" y="90" font-size="11" text-anchor="middle">greedy</text>
+<path d="M210.0,113.0 H576.4 Q580.4,113.0 580.4,117.0 V125.0 Q580.4,129.0 576.4,129.0 H210.0 Z" fill="var(--model)"><title>gpt-6.2-sol: S 1.25, net worth 47,899</title></path>
+<text x="198" y="125.0" font-size="13" text-anchor="end">gpt-6.2-sol</text>
+<text x="588.4" y="125.0" font-size="12.5" font-weight="600">1.25<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,147.0 H501.3 Q505.3,147.0 505.3,151.0 V159.0 Q505.3,163.0 501.3,163.0 H210.0 Z" fill="var(--base)"><title>greedy (scripted): S 1.00, net worth 38,200</title></path>
+<text x="198" y="159.0" font-size="13" text-anchor="end" font-style="italic">greedy (scripted)</text>
+<text x="513.3" y="159.0" font-size="12.5" font-weight="600">1.00<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,181.0 H473.6 Q477.6,181.0 477.6,185.0 V193.0 Q477.6,197.0 473.6,197.0 H210.0 Z" fill="var(--model)"><title>claude-haiku-5-5: S 0.91, net worth 34,613</title></path>
+<text x="198" y="193.0" font-size="13" text-anchor="end">claude-haiku-5-5</text>
+<text x="485.6" y="193.0" font-size="12.5" font-weight="600">0.91<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,215.0 H463.6 Q467.6,215.0 467.6,219.0 V227.0 Q467.6,231.0 463.6,231.0 H210.0 Z" fill="var(--model)"><title>claude-sonnet-5-5: S 0.87, net worth 33,329</title></path>
+<text x="198" y="227.0" font-size="13" text-anchor="end">claude-sonnet-5-5</text>
+<text x="475.6" y="227.0" font-size="12.5" font-weight="600">0.87<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,249.0 H402.1 Q406.1,249.0 406.1,253.0 V261.0 Q406.1,265.0 402.1,265.0 H210.0 Z" fill="var(--base)"><title>careful (scripted): S 0.66, net worth 25,373</title></path>
+<text x="198" y="261.0" font-size="13" text-anchor="end" font-style="italic">careful (scripted)</text>
+<text x="414.1" y="261.0" font-size="12.5" font-weight="600">0.66<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,283.0 H383.9 Q387.9,283.0 387.9,287.0 V295.0 Q387.9,299.0 383.9,299.0 H210.0 Z" fill="var(--model)"><title>gpt-5.4-mini: S 0.60, net worth 23,020</title></path>
+<text x="198" y="295.0" font-size="13" text-anchor="end">gpt-5.4-mini</text>
+<text x="395.9" y="295.0" font-size="12.5" font-weight="600">0.60<tspan class="s" font-weight="400"></tspan></text>
+<path d="M210.0,317.0 H210.4 Q210.9,317.0 210.9,317.4332261805157 V332.5667738194843 Q210.9,333.0 210.4,333.0 H210.0 Z" fill="var(--model)"><title>gemini-3.5-flash-lite: S 0.00, net worth 143</title></path>
+<text x="198" y="329.0" font-size="13" text-anchor="end">gemini-3.5-flash-lite</text>
+<text x="218.9" y="329.0" font-size="12.5" font-weight="600">0.00<tspan class="s" font-weight="400"> · bankrupt day 27.5</tspan></text>
+</g></svg>

@@ -3,11 +3,18 @@ one strict function tool `act`, tool_choice auto, no history, provider default s
 reasoning_effort ('none' omits it for models without one) and recorded in the header."""
 from __future__ import annotations
 
-from ..runner import HarnessFailure
+from ..errors import HarnessFailure
 from .llm_common import ACT_DESCRIPTION, ACT_SCHEMA, LLMAgent, Transient, user_message
 
 ACT_FUNCTION = {"type": "function",
                 "function": {"name": "act", "description": ACT_DESCRIPTION, "parameters": ACT_SCHEMA, "strict": True}}
+
+
+_QUOTA_MARKERS = ("insufficient_quota", "no credits", "exceeded your current quota", "check your plan and billing")
+
+
+def _out_of_quota(e) -> bool:
+    return getattr(e, "status_code", None) == 429 and any(m in str(e).lower() for m in _QUOTA_MARKERS)
 
 
 class OpenAIAgent(LLMAgent):
@@ -39,6 +46,8 @@ class OpenAIAgent(LLMAgent):
                 messages=[{"role": "system", "content": self.rules},
                           {"role": "user", "content": user_message(obs, error)}])
         except transient as e:
+            if _out_of_quota(e):  # billing/quota 429s never recover by retrying
+                raise HarnessFailure(f"out of credits/quota: {e}") from e
             raise Transient(f"{type(e).__name__}: {e}") from e
         except fatal as e:  # other 4xx: a harness/config bug, not a game decision
             raise HarnessFailure(f"{e.status_code} {e.message}") from e
@@ -68,6 +77,8 @@ class OpenAIAgent(LLMAgent):
                 **({} if self.effort == "none" else {"reasoning": {"effort": self.effort}}),
                 input=[{"role": "user", "content": user_message(obs, error)}])
         except transient as e:
+            if _out_of_quota(e):  # billing/quota 429s never recover by retrying
+                raise HarnessFailure(f"out of credits/quota: {e}") from e
             raise Transient(f"{type(e).__name__}: {e}") from e
         except fatal as e:
             raise HarnessFailure(f"{e.status_code} {e.message}") from e

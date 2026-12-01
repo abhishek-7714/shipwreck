@@ -7,7 +7,7 @@ NO server-side `fallbacks`: a silent model switch would corrupt a per-model benc
 """
 from __future__ import annotations
 
-from ..runner import HarnessFailure
+from ..errors import HarnessFailure
 from .llm_common import ACT_DESCRIPTION, ACT_SCHEMA, LLMAgent, Transient, user_message
 
 MAX_TOKENS = 16000

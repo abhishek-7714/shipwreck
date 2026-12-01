@@ -72,16 +72,22 @@ The v1 settings passed all five gates on 80 fresh seeds that were not used for t
 
 ## Results
 
-All runs are on public dev **seed 3000** at `medium` reasoning effort.
+<!-- leaderboard:start -->
+Scores on seed 3000. Regenerated automatically after every run.
 
-| Rank | Player | Net worth | Score S | Decisions | Outcome |
+![Shipwreck leaderboard](results/leaderboard.svg)
+
+| Rank | Player | Score S | Mean net worth | Seeds | Notes |
 |---|---|---|---|---|---|
-| 1 | **gpt-6.2-sol** (OpenAI) | 47,899 | **1.25** | 136 | Full 150 days, 0 invalid actions |
-| - | *greedy (scripted reference)* | 38,200 | 1.00 | 101 | Full 150 days |
-| - | *careful (scripted reference)* | 25,373 | 0.66 | 104 | Full 150 days |
-| 2 | **gpt-5.4-mini** (OpenAI) | 23,020 | **0.60** | 126 | Full 150 days, 1 invalid action |
-| 3 | **gemini-3.5-flash-lite** (Google) | 143 | **0.00** | 18 | Bankrupt on day 27 |
-| - | *random (mean of 10 runs)* | 31 | 0.00 | - | - |
+| 1 | **gpt-6.2-sol** | 1.25 | 47,899 | 1 | effort medium |
+| - | *greedy (scripted)* | 1.00 | 38,200 | 1 | reference |
+| 2 | **claude-haiku-5-5** | 0.91 | 34,613 | 1 | effort medium |
+| 3 | **claude-sonnet-5-5** | 0.87 | 33,329 | 1 | effort medium |
+| - | *careful (scripted)* | 0.66 | 25,373 | 1 | reference |
+| 4 | **gpt-5.4-mini** | 0.60 | 23,020 | 1 | effort medium |
+| 5 | **gemini-3.5-flash-lite** | 0.00 | 143 | 1 | effort medium, bankrupt day 27.5 |
+| - | *random (mean of 10)* | 0.00 | 31 | 1 | reference |
+<!-- leaderboard:end -->
 
 > **Read this as a smoke test, not a leaderboard.** It is one seed. The measured per-seed spread of paired score
 > differences is about 0.78, so a reliable ranking needs about 80 seeds, and even then only gaps of about ΔS ≥ 0.25
@@ -89,6 +95,8 @@ All runs are on public dev **seed 3000** at `medium` reasoning effort.
 
 What happened:
 - **gpt-6.2-sol** beat the greedy reference by 25% in about 8 minutes of play.
+- **claude-haiku-5-5** (0.91) and **claude-sonnet-5-5** (0.87) both finished all 150 days without sinking. Their 0.04 gap is
+  far below what one seed can resolve, so on this evidence they are tied.
 - **gpt-5.4-mini** used 279k output tokens over 126 calls and still finished below greedy.
 - **gemini-3.5-flash-lite** made a good first trade, then spent almost all its cash on the ship upgrade, which also raised
   its daily wage. After that it sailed back and forth between two ports with an empty hold until wages bankrupted it.
@@ -118,6 +126,10 @@ uv run python -m tradewinds.runner --agent openai:gpt-6.2-sol --effort medium --
 # Any OpenAI-compatible endpoint, e.g. Gemini
 export OPENAI_API_KEY=$GEMINI_API_KEY OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 uv run python -m tradewinds.runner --agent openai:gemini-3.5-flash-lite --effort medium --seeds 3000-3000 --out runs/smoke
+
+# Every live run regenerates results/leaderboard.svg and the README table automatically.
+# To rebuild them by hand from a directory of logs:
+uv run python -m tradewinds.report --runs runs/smoke
 
 # Replay a log and score a set of runs
 uv run python -m tradewinds.runner --replay runs/smoke/openai_gpt-6.2-sol/3000.jsonl
@@ -150,6 +162,7 @@ tradewinds/          game engine, baselines, runner, scoring, gates
   rules.md           the rules prompt every model receives
 tests/               determinism, CRN, replay and fuzz tests
 runs/smoke/          logs of the model runs above
+results/             leaderboard.svg + leaderboard.json (auto-generated) and a baseline-score cache
 discussion/          design debate (3 rounds) and decision.md, the spec
 build/               build plan, interface contract and verification log
 prompts/, launch.sh  the multi-agent setup that designed and built this (one Opus leader, three Sonnet agents)
