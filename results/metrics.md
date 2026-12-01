@@ -8,6 +8,7 @@ Generated automatically after every run. First-pass seed(s): 3000. One seed is a
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | gpt-6.2-sol | 1.25 | 47,899 | survived | 7.8 min | 3.5 s | 136 | 16,013 | 118 | $1.37 | 0.9 | 0 | 1 |
 | muse-wonder-1.0 | 1.03 | 39,399 | survived | 14.4 min | 7.0 s | 123 | 74,730 | 608 | $2.49 | 0.4 | 0 | 0 |
+| claude-opus-5-5 | 0.98 | 37,562 | survived | 9.2 min | 4.8 s | 115 | 53,655 | 467 | $2.57 | 0.4 | 0 | 0 |
 | muse-spark-1.3 | 0.93 | 35,638 | survived | 26.3 min | 11.9 s | 133 | 205,565 | 1,546 | $1.49 | 0.6 | 0 | 0 |
 | claude-haiku-5-5 | 0.91 | 34,613 | survived | 11.7 min | 5.3 s | 133 | 119,465 | 898 | $0.10 | 8.9 | 0 | 2 |
 | claude-sonnet-5-5 | 0.87 | 33,329 | survived | 6.4 min | 3.4 s | 112 | 34,204 | 305 | $0.99 | 0.9 | 1 | 1 |
@@ -20,6 +21,7 @@ Generated automatically after every run. First-pass seed(s): 3000. One seed is a
 |---|---|---|---|---|---|---|---|
 | gpt-6.2-sol | 7/44 | 97% | 2.5 days | 2/43 | pay x4 | 15.5 | 89 |
 | muse-wonder-1.0 | 2/36 | 94% | 2 days | 2/37 | pay x7 | 21 | 36 |
+| claude-opus-5-5 | 2/38 | 94% | 2.5 days | 0/37 | pay x11 | 22.5 | 76 |
 | muse-spark-1.3 | 0/36 | 95% | 0.5 days | 3/30 | pay x3 | 34 | 14 |
 | claude-haiku-5-5 | 10/44 | 91% | 0.5 days | 3/34 | pay x4 | 37 | 82 |
 | claude-sonnet-5-5 | 12/44 | 93% | 13 days | 2/24 | pay x2 | 13.5 | 17 |

@@ -20,6 +20,7 @@ PRICES = {
     "muse-wonder-1.0": (4.00, 20.00, 0.20, None),
     "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),       # prompts up to 100k tokens; 5-minute cache write
     "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50),      # 5-minute cache write
+    "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00),        # cache write assumed at the standard 1.25x input rate
 }
 
 

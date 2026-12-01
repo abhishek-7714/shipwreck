@@ -122,10 +122,10 @@ def replay(path, engine_module: str = DEFAULT_ENGINE):
 
 
 def _job(args):
-    spec, seed, run_idx, out, dry_run, effort, engine_module = args
+    spec, seed, run_idx, out, dry_run, effort, engine_module, *rest = args
     agent = make_agent(spec, seed, run_idx, dry_run, effort)
     path = pathlib.Path(out) / agent_dir(spec, run_idx) / f"{seed}.jsonl"
-    rec = run_episode(agent, seed, path, engine_module)
+    rec = run_episode(agent, seed, path, engine_module, live=f"[{spec.split(':')[-1]}]" if rest and rest[0] else None)
     return {"spec": spec, "run_idx": run_idx, "seed": seed, "net_worth": rec["net_worth"], "info": rec["info"]}
 
 
@@ -140,6 +140,7 @@ def main(argv=None):
     ap.add_argument("--effort", default=None, help="effort level, required for anthropic:* (output_config.effort) and openai:* (reasoning_effort, or none) agents; recorded in the log header")
     ap.add_argument("--engine-module", default=DEFAULT_ENGINE, help=argparse.SUPPRESS)
     ap.add_argument("--replay", help="replay a JSONL log and verify it")
+    ap.add_argument("--live", action="store_true", help="print one line per decision while playing")
     a = ap.parse_args(argv)
     if a.replay:
         ok, nw = replay(a.replay, a.engine_module)
@@ -147,7 +148,7 @@ def main(argv=None):
         return 0 if ok else 1
     if not a.agent:
         ap.error("--agent is required")
-    jobs = [(a.agent, s, r, a.out, a.dry_run, a.effort, a.engine_module)
+    jobs = [(a.agent, s, r, a.out, a.dry_run, a.effort, a.engine_module, a.live)
             for s in parse_seeds(a.seeds) for r in range(a.repeats)]
     if a.workers > 1:
         with ProcessPoolExecutor(a.workers) as ex:

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="models tested" src="https://img.shields.io/badge/models_tested-7-1f6feb?style=for-the-badge">
+  <img alt="models tested" src="https://img.shields.io/badge/models_tested-8-1f6feb?style=for-the-badge">
   <img alt="providers" src="https://img.shields.io/badge/OpenAI_·_Anthropic_·_Google_·_Meta-555?style=for-the-badge">
   <img alt="deterministic" src="https://img.shields.io/badge/seeded_&_replayable-100%25-2ea043?style=for-the-badge">
   <img alt="python" src="https://img.shields.io/badge/python-3.10+-3776ab?style=for-the-badge&logo=python&logoColor=white">
@@ -16,6 +16,7 @@
 <p align="center">
   <a href="#-leaderboard">Leaderboard</a> ·
   <a href="#-second-pass-can-it-learn-from-its-mistakes">Learning test</a> ·
+  <a href="#️-play-it-yourself">Play it</a> ·
   <a href="#-the-game-in-60-seconds">The game</a> ·
   <a href="#-run-it-yourself">Run it</a> ·
   <a href="results/metrics.md">All metrics</a>
@@ -41,7 +42,7 @@ and the game replays move for move from its log, so the comparison is fair.
 - ⏱️ **Fastest full game:** claude-sonnet-5-5 (6.4 min). **Slowest:** gpt-5.4-mini (36.6 min).
 - 💀 **Went under:** gemini-3.5-flash-lite went bankrupt on day 27.5 after it bought the ship upgrade on day 6 with almost all its gold and sailed 9 of 11 voyages with an empty hold.
 - 😴 **Dropped anchor early:** claude-sonnet-5-5 stopped trading 13 days before the end and paid wages while idle.
-- 🏴‍☠️ **Pirates:** 25 encounters across all captains; nobody chose to fight. Every captain paid the toll.
+- 🏴‍☠️ **Pirates:** 36 encounters across all captains; nobody chose to fight. Every captain paid the toll.
 - 🎓 **Best learner:** gemini-3.5-flash-lite improved by +0.40 on a new map after writing its own lessons.
 
 ### 🏆 Full leaderboard
@@ -51,12 +52,13 @@ and the game replays move for move from its log, so the comparison is fair.
 | 🥇 | **gpt-6.2-sol** | **1.25** | 47,899 | 7.8 min | $1.37 | 0.9 | 16,013 | ⚓ survived |
 | 🥈 | **muse-wonder-1.0** | **1.03** | 39,399 | 14.4 min | $2.49 | 0.4 | 74,730 | ⚓ survived |
 | 🤖 | *greedy (scripted)* | 1.00 | 38,200 | instant | $0 | - | - | reference |
-| 🥉 | **muse-spark-1.3** | **0.93** | 35,638 | 26.3 min | $1.49 | 0.6 | 205,565 | ⚓ survived |
-| 4 | **claude-haiku-5-5** | **0.91** | 34,613 | 11.7 min | $0.10 | 8.9 | 119,465 | ⚓ survived |
-| 5 | **claude-sonnet-5-5** | **0.87** | 33,329 | 6.4 min | $0.99 | 0.9 | 34,204 | ⚓ survived |
+| 🥉 | **claude-opus-5-5** | **0.98** | 37,562 | 9.2 min | $2.57 | 0.4 | 53,655 | ⚓ survived |
+| 4 | **muse-spark-1.3** | **0.93** | 35,638 | 26.3 min | $1.49 | 0.6 | 205,565 | ⚓ survived |
+| 5 | **claude-haiku-5-5** | **0.91** | 34,613 | 11.7 min | $0.10 | 8.9 | 119,465 | ⚓ survived |
+| 6 | **claude-sonnet-5-5** | **0.87** | 33,329 | 6.4 min | $0.99 | 0.9 | 34,204 | ⚓ survived |
 | 🤖 | *careful (scripted)* | 0.66 | 25,373 | instant | $0 | - | - | reference |
-| 6 | **gpt-5.4-mini** | **0.60** | 23,020 | 36.6 min | $1.48 | 0.4 | 279,428 | ⚓ survived |
-| 7 | **gemini-3.5-flash-lite** | **0.00** | 143 | 1.6 min | $0.03 | 0.1 | 1,143 | 💀 bankrupt day 27.5 |
+| 7 | **gpt-5.4-mini** | **0.60** | 23,020 | 36.6 min | $1.48 | 0.4 | 279,428 | ⚓ survived |
+| 8 | **gemini-3.5-flash-lite** | **0.00** | 143 | 1.6 min | $0.03 | 0.1 | 1,143 | 💀 bankrupt day 27.5 |
 | 🎲 | *random (mean of 10)* | 0.00 | 31 | instant | $0 | - | - | reference |
 
 <sub>Seed 3000, `medium` effort for every model. Score 0 = random agent, 1 = a simple greedy script. Cost is estimated at list prices as of 2026-12-01. Every metric is defined in [results/metrics.md](results/metrics.md).</sub>
@@ -101,6 +103,21 @@ Pass 1 = each model's game on seed 3000. Pass 2 = seed 3001, a new map, played t
 | **claude-haiku-5-5** | 0.91 | 0.55 | 0.86 | +0.32 | 0.53 | -0.02 | 10 / 11 / 9 min |
 | **gemini-3.5-flash-lite** | 0.00 | 0.52 | 0.92 | +0.40 | 0.36 | -0.16 | 17 / 14 / 17 min |
 <!-- learning:end -->
+
+## 🕹️ Play it yourself
+
+Think you can beat the AIs? The same engine runs as a small web app: click a port to sail, one-click **Buy max** /
+**Sell everything**, keyboard shortcuts, and about 10 minutes per game. Every human game is replayed and verified on the
+server, scored on the same scale, saved in the same log format as the models, and compared with them on the end screen.
+
+```bash
+uv pip install -e ".[web]" && uv run uvicorn tradewinds.web.server:app      # http://localhost:8000
+# or: docker build -t shipwreck . && docker run -p 8000:8000 -v shipwreck-data:/data shipwreck
+```
+
+<sub>The browser shows the same observation the models get, plus arithmetic helpers (best known buyer, margin, what your cargo
+would sell for at each reachable port, computed only from quotes you already have). Human games are stored in
+`SHIPWRECK_DATA` (default `runs/web/`).</sub>
 
 ## 🎮 The game in 60 seconds
 

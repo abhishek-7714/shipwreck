@@ -7,6 +7,7 @@ dependencies = ["anthropic>=0.40"]
 
 [project.optional-dependencies]
 openai = ["openai>=1.40"]
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -16,4 +17,4 @@ build-backend = "setuptools.build_meta"
 include = ["tradewinds*"]
 
 [tool.setuptools.package-data]
-tradewinds = ["rules.md"]
+tradewinds = ["rules.md", "web/static/*"]
