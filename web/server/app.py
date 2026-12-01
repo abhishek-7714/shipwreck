@@ -4,8 +4,11 @@ The server is stateless about games: the browser sends (seed, actions so far) an
 real engine (deterministic, so the state is exact), with an in-memory prefix cache so each move costs one step.
 Finished games are re-verified by a full replay and saved in the same JSONL log format as model runs.
 
-Run locally:  uv run uvicorn tradewinds.web.server:app --reload
-Data dir:     SHIPWRECK_DATA (default runs/web)
+Standalone: everything this app needs lives in web/. The engine is a frozen copy in server/shipwreck_engine/
+(refresh it on purpose with web/sync.sh), so changes to the main benchmark repo cannot break a deployment.
+
+Run locally (from web/):  pip install -r requirements.txt && uvicorn server.app:app --reload
+Data dir:                 SHIPWRECK_DATA (default web/runs)
 """
 from __future__ import annotations
 
@@ -24,12 +27,35 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from ..engine import ENGINE_VERSION, Env
-from ..report import ROOT, _baselines
-from ..runner import obs_hash
+from .shipwreck_engine.baselines import make as make_baseline
+from .shipwreck_engine.engine import ENGINE_VERSION, Env
+from .shipwreck_engine.observe import build as build_obs
 
-STATIC = pathlib.Path(__file__).with_name("static")
-DATA = pathlib.Path(os.environ.get("SHIPWRECK_DATA", ROOT / "runs" / "web"))
+WEB = pathlib.Path(__file__).resolve().parent.parent
+STATIC = WEB / "static"
+SNAPSHOT = WEB / "data"  # leaderboard + baseline scores copied from the main repo by sync.sh
+DATA = pathlib.Path(os.environ.get("SHIPWRECK_DATA", WEB / "runs"))
+_base_cache: dict = json.loads((SNAPSHOT / "baselines-cache.json").read_text()) \
+    if (SNAPSHOT / "baselines-cache.json").exists() else {}
+
+
+def obs_hash(obs: dict) -> str:  # same hash as the main repo's runner, so logs replay there too
+    return hashlib.sha256(json.dumps(obs, sort_keys=True).encode()).hexdigest()
+
+
+def _baselines(seed: int) -> dict:
+    """Random / greedy / cautious net worth on a seed (cached; same definitions as the benchmark)."""
+    key = f"{seed}|{Env(seed).config.hash()}"
+    if key not in _base_cache:
+        def play(name, r=0):
+            e = Env(seed)
+            o, a = e.reset(), make_baseline(name, seed, r)
+            while not e.done():
+                o = e.step(a.act(o))
+            return e.net_worth()
+        _base_cache[key] = {"random": statistics.mean(play("random", r) for r in range(10)),
+                            "greedy": play("greedy"), "cautious": play("cautious")}
+    return _base_cache[key]
 SEEDS = {3000: "Leaderboard map (the AIs played it)", 3001: "Learning-test map"}
 MAX_ACTIONS = 600
 
@@ -67,8 +93,7 @@ def _env_after(seed: int, actions: list) -> Env:
 
 
 def _view(env: Env) -> dict:
-    from ..observe import build  # the same observation the models get
-    obs = build(env)
+    obs = build_obs(env)  # the same observation the models get
     return {"obs": obs, "done": env.done(), "net_worth": round(env.net_worth(), 2), "info": env.info()}
 
 
@@ -103,9 +128,7 @@ def state(g: GameIn):
 
 
 def _score(seed: int, nw: float) -> float:
-    cache_p = ROOT / "results" / "baselines-cache.json"
-    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
-    b = _baselines(seed, cache)
+    b = _baselines(seed)
     return (nw - b["random"]) / (b["greedy"] - b["random"])
 
 
@@ -146,7 +169,7 @@ def finish(f: FinishIn):
 @app.get("/api/leaderboard/{seed}")
 def leaderboard(seed: int):
     ais = []
-    lb = ROOT / "results" / "leaderboard.json"
+    lb = SNAPSHOT / "leaderboard.json"
     if lb.exists() and seed == 3000:
         for r in json.loads(lb.read_text())["rows"]:
             ais.append({"name": r["name"], "S": round(r["S"], 3), "nw": round(r["nw"]), "kind": r["kind"],

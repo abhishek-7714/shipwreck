@@ -110,14 +110,17 @@ Think you can beat the AIs? The same engine runs as a small web app: click a por
 **Sell everything**, keyboard shortcuts, and about 10 minutes per game. Every human game is replayed and verified on the
 server, scored on the same scale, saved in the same log format as the models, and compared with them on the end screen.
 
+The web game lives in its own folder, [`web/`](web), and deploys independently of the benchmark: it carries a frozen copy of
+the engine and a leaderboard snapshot, refreshed only when you run `web/sync.sh`.
+
 ```bash
-uv pip install -e ".[web]" && uv run uvicorn tradewinds.web.server:app      # http://localhost:8000
-# or: docker build -t shipwreck . && docker run -p 8000:8000 -v shipwreck-data:/data shipwreck
+cd web && pip install -r requirements.txt && uvicorn server.app:app      # http://localhost:8000
+# or: docker build -t shipwreck-web web/ && docker run -p 8000:8000 -v shipwreck-data:/data shipwreck-web
 ```
 
 <sub>The browser shows the same observation the models get, plus arithmetic helpers (best known buyer, margin, what your cargo
 would sell for at each reachable port, computed only from quotes you already have). Human games are stored in
-`SHIPWRECK_DATA` (default `runs/web/`).</sub>
+`SHIPWRECK_DATA` (default `web/runs/`).</sub>
 
 ## 🎮 The game in 60 seconds
 
@@ -239,6 +242,7 @@ runs/pass2/          second-pass logs and the lessons each model received
 results/             auto-generated charts, leaderboard data and metrics.md
 discussion/          the 3-round design debate and the final spec
 build/               build plan, interface contract and verification log
+web/                 standalone web game (frontend + server + frozen engine copy), deployable on its own
 prompts/, launch.sh  the multi-agent setup that designed and built this
 ```
 
